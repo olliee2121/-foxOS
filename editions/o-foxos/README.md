@@ -1,7 +1,14 @@
-# O-foxOS source edition
+# O-foxOS source-only edition
 
-O-foxOS is the open customization kit sharing the olfoxOS Linux base, core services, UI toolkit, permission framework and application formats. It deliberately ships **no official installer ISO**.
+O-foxOS is the open, source-oriented distribution-building edition that shares the olfoxOS Linux base. It intentionally does not publish an official installer ISO. Derivative maintainers are expected to choose their own policies, branding, package selection, signing keys, update infrastructure and hardware support commitments.
 
-Use this source tree to create a branded derivative: edit `branding/`, `packages/`, `services/`, `shell/` and `profiles/`, then build a derivative image using the KIWI development environment. The build kit validates the profile and source before invoking image composition.
+## Principles
 
-O-foxOS derivatives must retain upstream license notices, publish source for covered modifications, and define their own signing keys, update repository, boot branding and security policy. The upstream olfoxOS signing keys are never included.
+- Keep core source and build metadata inspectable.
+- Keep user interfaces, theme packs and optional application catalogues replaceable.
+- Do not inherit olfoxOS signing keys or credentials.
+- Build custom releases under your own project identity and signing keys.
+- Publish a separate hardware support matrix and recovery procedure.
+- Do not describe a derivative as olfoxOS Stable unless it passes the olfoxOS release gates and is signed by the official release process.
+
+The current contents are a design and developer foundation, not a complete custom-distribution builder.

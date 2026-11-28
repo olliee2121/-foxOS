@@ -1,0 +1,10 @@
+{
+  "id": "o-foxos-source",
+  "name": "O-foxOS",
+  "version": "1.2.0-dev",
+  "distribution_mode": "source-only",
+  "official_installer_iso": false,
+  "shared_base": "olfoxOS",
+  "allows_derivative_branding": true,
+  "inherits_olfoxos_signing_keys": false
+}

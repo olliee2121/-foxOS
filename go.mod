@@ -1,3 +1,3 @@
-module github.com/olliee2121/olfoxos
+module olfoxos/ai-assistant
 
 go 1.23

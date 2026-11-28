@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "default_channel": "stable",
+  "promotion_order": ["unstable", "experimental", "dev", "beta", "stable"],
+  "channels": {
+    "unstable": {"risk": "very-high", "mainline_rc_allowed": true, "automatic_updates": false, "explicit_opt_in": true},
+    "experimental": {"risk": "high", "mainline_rc_allowed": false, "automatic_updates": false, "explicit_opt_in": true},
+    "dev": {"risk": "elevated", "mainline_rc_allowed": false, "automatic_updates": false, "explicit_opt_in": true},
+    "beta": {"risk": "moderate", "mainline_rc_allowed": false, "automatic_updates": false, "explicit_opt_in": true},
+    "stable": {"risk": "low", "mainline_rc_allowed": false, "automatic_updates": true, "explicit_opt_in": false}
+  },
+  "kernel_snapshot": {
+    "checked": "2026-11-28",
+    "upstream_stable": "7.3.6",
+    "mainline_rc": "7.4-rc4",
+    "longterm_fallback": "6.18.65",
+    "stable_requires_hardware_qualification": true
+  },
+  "deployment": {
+    "signed_metadata_required": true,
+    "signed_stable_artifacts_required": true,
+    "staged_rollout_required": true,
+    "inactive_slot_required": true,
+    "health_check_before_commit": true,
+    "automatic_rollback_on_failed_health_check": true,
+    "preserve_user_data": true,
+    "never_remove_last_known_good_kernel": true
+  }
+}

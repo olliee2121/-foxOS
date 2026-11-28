@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "local": {"name":"Ollama","enabled":true,"endpoint":"http://127.0.0.1:11434","key_required":false,"model_discovery":true},
+  "cloud": [
+    {"id":"openai","name":"OpenAI","enabled":true,"endpoint":"https://api.openai.com/v1/chat/completions","key_required":true,"model_discovery":false},
+    {"id":"anthropic","name":"Anthropic","enabled":true,"endpoint":"https://api.anthropic.com/v1/messages","key_required":true,"model_discovery":false},
+    {"id":"ollama-cloud","name":"Ollama Cloud","enabled":true,"endpoint":"https://ollama.com/api/chat","key_required":true,"model_discovery":false}
+  ],
+  "key_storage": "desktop-secret-service",
+  "plaintext_fallback": false
+}

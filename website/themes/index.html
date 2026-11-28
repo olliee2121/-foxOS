@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" data-theme="midnight">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light">
+<title>Theme Store · olfoxOS</title>
+<style>
+:root{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:var(--text);background:var(--bg);--bg:#0d1420;--surface:#151f2d;--text:#eef4fb;--muted:#aab9ca;--accent:#36c7e8;--line:#29394c}
+:root[data-theme="paper"]{--bg:#e9e5dc;--surface:#fffdf8;--text:#20242b;--muted:#596575;--accent:#2459a6;--line:#cbd1d7}
+:root[data-theme="aurora"]{--bg:#101c22;--surface:#172c30;--text:#f1faf7;--muted:#b3cbc4;--accent:#55d6b0;--line:#31534d}
+:root[data-theme="contrast"]{--bg:#000;--surface:#101010;--text:#fff;--muted:#eee;--accent:#ffe066;--line:#fff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 42%),var(--bg);color:var(--text);transition:background .25s,color .25s}
+header{max-width:1080px;margin:auto;padding:28px 24px;display:flex;justify-content:space-between;align-items:center}.brand{font-weight:780;letter-spacing:-.04em;font-size:1.35rem}.brand span{color:var(--accent)}
+a{color:inherit;text-decoration:none}.tag{border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--muted);font-size:.8rem}
+main{max-width:1080px;margin:24px auto;padding:0 24px 64px}.intro{max-width:680px;margin:40px 0}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.02;letter-spacing:-.055em;margin:0 0 16px}p{color:var(--muted);line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:0 18px 50px #0003}.preview{height:150px;border-radius:15px;overflow:hidden;padding:15px;display:flex;align-items:end;gap:8px}.panel{height:75%;width:32%;border-radius:12px;background:#ffffff20;backdrop-filter:blur(12px);border:1px solid #ffffff24}.window{height:62%;flex:1;border-radius:12px;background:#ffffff28;border:1px solid #ffffff30}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px}.meta h2{font-size:1rem;margin:0}.mode{font-size:.75rem;color:var(--muted)}button{border:0;border-radius:12px;padding:10px 14px;background:var(--accent);color:#07131c;font-weight:750;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.notice{margin-top:24px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;color:var(--muted);font-size:.9rem}footer{max-width:1080px;margin:auto;padding:0 24px 36px;color:var(--muted);font-size:.8rem}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+</style></head>
+<body><header><a class="brand" href="../">olfox<span>OS</span></a><span class="tag">Theme Store · preview</span></header>
+<main><section class="intro"><h1>A calmer desktop, in your colours.</h1><p>Preview curated looks for your workspace. Themes change appearance only. They cannot install programs, change permissions or modify system security.</p></section>
+<section class="grid" aria-label="Available themes">
+<article class="card"><div class="preview" style="background:linear-gradient(135deg,#111827,#17435b)"><div class="panel"></div><div class="window"></div></div><div class="meta"><div><h2>Midnight</h2><span class="mode">Dark · Cyan</span></div><button data-theme="midnight">Preview</button></div></article>
+<article class="card"><div class="preview" style="background:linear-gradient(135deg,#e9e5dc,#b8c9d6)"><div class="panel" style="background:#26364b25"></div><div class="window" style="background:#fff9;border-color:#26364b25"></div></div><div class="meta"><div><h2>Paper</h2><span class="mode">Light · Blue</span></div><button data-theme="paper">Preview</button></div></article>
+<article class="card"><div class="preview" style="background:linear-gradient(135deg,#101c22,#1a6558)"><div class="panel"></div><div class="window"></div></div><div class="meta"><div><h2>Aurora</h2><span class="mode">Dark · Mint</span></div><button data-theme="aurora">Preview</button></div></article>
+<article class="card"><div class="preview" style="background:linear-gradient(135deg,#000,#303030)"><div class="panel" style="background:#fff2;border:2px solid #ffe066"></div><div class="window" style="background:#fff2;border:2px solid #fff"></div></div><div class="meta"><div><h2>High Contrast</h2><span class="mode">Accessibility</span></div><button data-theme="contrast">Preview</button></div></article>
+</section><div class="notice" role="status" aria-live="polite" id="status">Preview only. Choose a theme to change this page's appearance.</div></main>
+<footer>olfoxOS · Theme catalogue prototype · Per-user data-only themes are planned.</footer>
+<script>document.querySelectorAll('[data-theme]').forEach(b=>b.addEventListener('click',()=>{document.documentElement.dataset.theme=b.dataset.theme;document.getElementById('status').textContent='Previewing '+b.textContent+'. This changes this page only; the native Theme Service is not implemented in this development foundation.';}));</script>
+</body></html>

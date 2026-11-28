@@ -1,0 +1,25 @@
+[Unit]
+Description=olfoxOS AI Assistant (user service)
+After=default.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/olfox-ai -listen 127.0.0.1:8765
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%h/.config/olfoxos/ai-assistant %h/.local/share/olfoxos
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+LockPersonality=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+MemoryDenyWriteExecute=false
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=default.target

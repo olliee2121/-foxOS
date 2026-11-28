@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "catalogue_id": "olfoxos-curated-themes",
+  "themes": [
+    {"id":"midnight","name":"Midnight","description":"Deep indigo surfaces with cyan highlights.","mode":"dark","accent":"#36C7E8","surface":"#111827","text":"#F4F7FB","built_in":true,"high_contrast":false,"reduced_motion":true},
+    {"id":"paper","name":"Paper","description":"Warm light surfaces and graphite typography.","mode":"light","accent":"#2459A6","surface":"#F4F2ED","text":"#20242B","built_in":true,"high_contrast":false,"reduced_motion":true},
+    {"id":"aurora","name":"Aurora","description":"Cool blue-green accents on layered dark surfaces.","mode":"dark","accent":"#55D6B0","surface":"#101C22","text":"#F1FAF7","built_in":false,"high_contrast":false,"reduced_motion":true},
+    {"id":"contrast","name":"High Contrast","description":"Strong contrast and visible focus indicators.","mode":"dark","accent":"#FFE066","surface":"#000000","text":"#FFFFFF","built_in":true,"high_contrast":true,"reduced_motion":true}
+  ]
+}

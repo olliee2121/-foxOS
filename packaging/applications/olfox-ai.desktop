@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=olfoxOS AI Assistant
+Comment=Open the local olfoxOS AI assistant
+Exec=olfox-ai-open
+Icon=applications-science
+Terminal=false
+Categories=Utility;Education;
+StartupNotify=true
