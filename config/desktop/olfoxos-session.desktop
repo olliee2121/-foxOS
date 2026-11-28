@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=olfoxOS
+Comment=olfoxOS custom Wayland session
+Exec=/usr/bin/olfox-shell shell
+Type=Application
+DesktopNames=olfoxOS

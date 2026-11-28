@@ -1,0 +1,11 @@
+/dist/
+/build/native-ui/
+/build/kiwi/root/
+/build/kiwi/.cache/
+*.key
+*.pem
+*.p12
+*.pfx
+*.iso
+*.qcow2
+*.raw

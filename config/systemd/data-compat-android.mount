@@ -1,0 +1,14 @@
+[Unit]
+Description=olfoxOS shared Android compatibility runtime storage
+After=data.mount
+Requires=data.mount
+Before=graphical.target
+
+[Mount]
+What=/dev/mapper/olfox-data
+Where=/data/compat/android
+Type=btrfs
+Options=defaults,noatime,compress=zstd,subvol=@android
+
+[Install]
+WantedBy=local-fs.target

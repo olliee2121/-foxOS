@@ -1,0 +1,13 @@
+[Unit]
+Description=olfoxOS first-run preferences
+ConditionPathExists=!%h/.config/olfoxos/setup-complete
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/olfox-shell welcome
+RemainAfterExit=yes
+
+[Install]
+WantedBy=graphical-session.target

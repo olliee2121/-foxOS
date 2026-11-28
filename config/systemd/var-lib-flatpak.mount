@@ -1,0 +1,14 @@
+[Unit]
+Description=olfoxOS shared Flatpak installation store
+After=systemd-cryptsetup@olfox\x2ddata.service
+Requires=systemd-cryptsetup@olfox\x2ddata.service
+Before=graphical.target
+
+[Mount]
+What=/dev/mapper/olfox-data
+Where=/var/lib/flatpak
+Type=btrfs
+Options=defaults,noatime,compress=zstd,subvol=@flatpak
+
+[Install]
+WantedBy=local-fs.target

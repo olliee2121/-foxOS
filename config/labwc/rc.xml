@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<labwc_config>
+  <core><decoration>server</decoration><gap>8</gap></core>
+  <keyboard>
+    <keybind key="W-space"><action name="Execute"><command>olfox-shell spotlight</command></action></keybind>
+    <keybind key="W-e"><action name="Execute"><command>olfox-shell filehub</command></action></keybind>
+    <keybind key="W-i"><action name="Execute"><command>olfox-shell settings</command></action></keybind>
+    <keybind key="W-a"><action name="Execute"><command>olfox-shell store</command></action></keybind>
+    <keybind key="W-x"><action name="Execute"><command>olfox-shell task-manager</command></action></keybind>
+    <keybind key="W-v"><action name="Execute"><command>olfox-shell quick-settings</command></action></keybind>
+    <keybind key="W-q"><action name="Execute"><command>olfox-shell quick-menu</command></action></keybind>
+    <keybind key="W-b"><action name="Execute"><command>olfox-shell backup</command></action></keybind>
+    <keybind key="W-p"><action name="Execute"><command>olfox-shell security</command></action></keybind>
+    <keybind key="W-l"><action name="Execute"><command>loginctl lock-session</command></action></keybind>
+    <keybind key="W-Left"><action name="Unmaximize"/><action name="MoveResizeTo" x="0" y="0" width="50%" height="100%"/></keybind>
+    <keybind key="W-Right"><action name="Unmaximize"/><action name="MoveResizeTo" x="50%" y="0" width="50%" height="100%"/></keybind>
+    <keybind key="W-Up"><action name="ToggleMaximize"/></keybind>
+    <keybind key="W-Down"><action name="Unmaximize"/></keybind>
+    <keybind key="W-f"><action name="ToggleFullscreen"/></keybind>
+    <keybind key="A-Tab"><action name="NextWindow"/></keybind>
+    <keybind key="A-F4"><action name="Close"/></keybind>
+    <keybind key="C-A-Delete"><action name="Execute"><command>olfox-shell quick-menu</command></action></keybind>
+    <keybind key="Print"><action name="Execute"><command>fox-capture screenshot</command></action></keybind>
+    <keybind key="W-t"><action name="Execute"><command>olfox-shell tv</command></action></keybind>
+  </keyboard>
+  <mouse>
+    <context name="Root"><mousebind button="Right" action="Press"><action name="Execute"><command>olfox-shell spotlight</command></action></mousebind></context>
+    <context name="Frame"><mousebind button="A-Left" action="Press"><action name="Move"/></mousebind><mousebind button="A-Right" action="Press"><action name="Resize"/></mousebind></context>
+  </mouse>
+  <windowRules>
+    <windowRule identifier="io.olfoxos.shell"><serverDecoration>no</serverDecoration><skipTaskbar>yes</skipTaskbar></windowRule>
+  </windowRules>
+</labwc_config>

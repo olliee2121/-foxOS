@@ -1,0 +1,3 @@
+title olfoxOS (System A)
+efi /EFI/Linux/olfoxos-a.efi
+# The signed UKI embeds the kernel command line, root PARTUUID and dm-verity root hash.

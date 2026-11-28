@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+set -euo pipefail
+usage() {
+  cat <<'HELP'
+Olfox integrated browser
+
+  olfox [URL]
+  olfox --webapp URL
+  olfox --profile NAME [URL]
+  olfox --list-profiles
+
+Olfox is the default handler for OS web surfaces. Its system-webapp profile is
+separate from the user's normal browsing profile; it does not run as root.
+HELP
+}
+home="${HOME:?HOME is not set}"
+root="${XDG_DATA_HOME:-$home/.local/share}/olfoxos/browser/profiles"
+profile="default"
+webapp=0
+url=""
+while (($#)); do
+  case "$1" in
+    --help|-h) usage; exit 0 ;;
+    --list-profiles) printf '%s\n' 'default'; exit 0 ;;
+    --profile) [[ $# -ge 2 ]] || { echo 'olfox: --profile requires a name' >&2; exit 2; }; profile="$2"; shift 2 ;;
+    --webapp) webapp=1; [[ $# -ge 2 ]] || { echo 'olfox: --webapp requires a URL' >&2; exit 2; }; url="$2"; shift 2 ;;
+    --) shift; if (($#)); then url="$1"; shift; fi ;;
+    -*) echo "olfox: unsupported option $1" >&2; exit 2 ;;
+    *) url="$1"; shift ;;
+  esac
+done
+if [[ "$profile" == "system-webapps" ]]; then
+  echo 'olfox: the system-webapp profile is reserved for managed web surfaces' >&2
+  exit 2
+fi
+case "$profile" in
+  default|[a-zA-Z0-9_-][a-zA-Z0-9_-][a-zA-Z0-9_-]*) ;;
+  *) echo 'olfox: invalid profile name' >&2; exit 2 ;;
+esac
+if [[ -n "$url" ]]; then
+  case "$url" in https://*|http://localhost*|http://127.0.0.1*) ;; *) echo 'olfox: only HTTPS URLs and loopback HTTP URLs are accepted by the system launcher' >&2; exit 2 ;; esac
+fi
+if ((webapp)); then
+  runtime="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+  [[ -d "$runtime" && -O "$runtime" ]] || { echo 'olfox: private user runtime directory is unavailable' >&2; exit 1; }
+  profile_root="$runtime/olfoxos"
+  if [[ -L "$profile_root" ]]; then
+    echo 'olfox: refusing a symlinked private profile directory' >&2
+    exit 1
+  fi
+  install -d -m 0700 "$profile_root"
+  chmod 0700 "$profile_root"
+  profile="$(mktemp -d "$profile_root/webapp-profile.XXXXXX")"
+  chmod 0700 "$profile"
+  trap 'rm -rf -- "$profile"' EXIT HUP INT TERM
+else
+  profile="$root/$profile"
+  mkdir -p "$profile"
+  chmod 700 "$root" "$profile"
+fi
+firefox_bin="${OLFOX_FIREFOX_BIN:-firefox}"
+command -v "$firefox_bin" >/dev/null 2>&1 || { echo 'olfox: Firefox runtime is not installed' >&2; exit 127; }
+args=(--no-remote --new-instance --profile "$profile")
+if [[ -n "$url" ]]; then args+=(--new-window "$url"); fi
+if ((webapp)); then
+  set +e
+  "$firefox_bin" "${args[@]}"
+  status=$?
+  rm -rf -- "$profile"
+  exit "$status"
+fi
+exec "$firefox_bin" "${args[@]}"

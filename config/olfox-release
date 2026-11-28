@@ -1,0 +1,6 @@
+NAME=olfoxOS
+ID=olfoxos
+VERSION=1.0.0
+EDITION=olfoxos
+BASE=fedora-45
+CHANNEL=experimental

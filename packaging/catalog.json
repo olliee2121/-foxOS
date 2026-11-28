@@ -1,0 +1,285 @@
+{
+  "schema": 1,
+  "name": "olfoxOS Flathub catalogue",
+  "generatedAt": "2026-11-28",
+  "apps": [
+    {
+      "id": "org.mozilla.firefox",
+      "name": "Firefox",
+      "version": "current",
+      "kind": "flatpak",
+      "reference": "org.mozilla.firefox",
+      "description": "Mozilla Firefox browser. Olfox remains the OS-integrated browser and web-app handler.",
+      "publisher": "Mozilla",
+      "license": "MPL-2.0",
+      "permissions": [
+        "network.access",
+        "files.read-selected",
+        "files.write-selected"
+      ]
+    },
+    {
+      "id": "org.libreoffice.LibreOffice",
+      "name": "LibreOffice",
+      "version": "current",
+      "kind": "flatpak",
+      "reference": "org.libreoffice.LibreOffice",
+      "description": "Office suite for documents, spreadsheets and presentations.",
+      "publisher": "The Document Foundation",
+      "license": "MPL-2.0",
+      "permissions": [
+        "files.read-selected",
+        "files.write-selected"
+      ]
+    },
+    {
+      "id": "org.gimp.GIMP",
+      "name": "GIMP",
+      "version": "current",
+      "kind": "flatpak",
+      "reference": "org.gimp.GIMP",
+      "description": "Image editor with per-user settings and sandboxed file access.",
+      "publisher": "GIMP Project",
+      "license": "GPL-3.0-or-later",
+      "permissions": [
+        "files.read-selected",
+        "files.write-selected"
+      ]
+    },
+    {
+      "id": "io.mpv.Mpv",
+      "name": "mpv",
+      "version": "current",
+      "kind": "flatpak",
+      "reference": "io.mpv.Mpv",
+      "description": "Lightweight media player.",
+      "publisher": "mpv Project",
+      "license": "GPL-2.0-or-later",
+      "permissions": [
+        "files.read-selected"
+      ]
+    },
+    {
+      "id": "org.mozilla.Thunderbird",
+      "name": "Thunderbird",
+      "version": "current",
+      "kind": "flatpak",
+      "reference": "org.mozilla.thunderbird",
+      "description": "Email and calendar client.",
+      "publisher": "Mozilla",
+      "license": "MPL-2.0",
+      "permissions": [
+        "network.access",
+        "files.read-selected",
+        "files.write-selected"
+      ]
+    },
+    {
+      "id": "org.videolan.VLC",
+      "name": "VLC",
+      "version": "current",
+      "kind": "flatpak",
+      "reference": "org.videolan.VLC",
+      "description": "Media player for local and network media.",
+      "publisher": "VideoLAN",
+      "license": "GPL-2.0-or-later",
+      "permissions": [
+        "files.read-selected",
+        "network.access"
+      ]
+    },
+    {
+      "id": "org.inkscape.Inkscape",
+      "name": "Inkscape",
+      "version": "current",
+      "kind": "flatpak",
+      "reference": "org.inkscape.Inkscape",
+      "description": "Vector graphics editor.",
+      "publisher": "Inkscape Project",
+      "license": "GPL-2.0-or-later",
+      "permissions": [
+        "files.read-selected",
+        "files.write-selected"
+      ]
+    },
+    {
+      "id": "org.kde.krita",
+      "name": "Krita",
+      "version": "current",
+      "kind": "flatpak",
+      "reference": "org.kde.krita",
+      "description": "Digital painting and illustration application.",
+      "publisher": "Krita Foundation",
+      "license": "GPL-3.0-or-later",
+      "permissions": [
+        "files.read-selected",
+        "files.write-selected"
+      ]
+    },
+    {
+      "id": "org.audacityteam.Audacity",
+      "name": "Audacity",
+      "version": "current",
+      "kind": "flatpak",
+      "reference": "org.audacityteam.Audacity",
+      "description": "Audio recording and editing application.",
+      "publisher": "Audacity Project",
+      "license": "GPL-3.0-or-later",
+      "permissions": [
+        "files.read-selected",
+        "files.write-selected",
+        "microphone.use"
+      ]
+    },
+    {
+      "id": "com.obsproject.Studio",
+      "name": "OBS Studio",
+      "version": "current",
+      "kind": "flatpak",
+      "reference": "com.obsproject.Studio",
+      "description": "Screen recording and live production studio.",
+      "publisher": "OBS Project",
+      "license": "GPL-2.0-or-later",
+      "permissions": [
+        "files.read-selected",
+        "files.write-selected",
+        "screen.capture",
+        "microphone.use",
+        "camera.use"
+      ]
+    },
+    {
+      "id": "com.discordapp.Discord",
+      "name": "Discord",
+      "version": "current",
+      "kind": "flatpak",
+      "reference": "com.discordapp.Discord",
+      "description": "Community chat and voice client.",
+      "publisher": "Discord Inc.",
+      "permissions": [
+        "network.access",
+        "microphone.use",
+        "camera.use",
+        "notifications.send"
+      ]
+    },
+    {
+      "id": "org.telegram.desktop",
+      "name": "Telegram Desktop",
+      "version": "current",
+      "kind": "flatpak",
+      "reference": "org.telegram.desktop",
+      "description": "Desktop messaging client.",
+      "publisher": "Telegram",
+      "permissions": [
+        "network.access",
+        "files.read-selected",
+        "files.write-selected",
+        "notifications.send"
+      ]
+    },
+    {
+      "id": "com.brave.Browser",
+      "name": "Brave",
+      "version": "current",
+      "kind": "flatpak",
+      "reference": "com.brave.Browser",
+      "description": "Alternative web browser. Olfox remains the OS-integrated web handler.",
+      "publisher": "Brave Software",
+      "license": "MPL-2.0",
+      "permissions": [
+        "network.access",
+        "files.read-selected",
+        "files.write-selected"
+      ]
+    },
+    {
+      "id": "com.spotify.Client",
+      "name": "Spotify",
+      "version": "current",
+      "kind": "flatpak",
+      "reference": "com.spotify.Client",
+      "description": "Music streaming desktop client.",
+      "publisher": "Spotify",
+      "permissions": [
+        "network.access"
+      ]
+    },
+    {
+      "id": "org.blender.Blender",
+      "name": "Blender",
+      "version": "current",
+      "kind": "flatpak",
+      "reference": "org.blender.Blender",
+      "description": "3D creation and rendering application.",
+      "publisher": "Blender Foundation",
+      "license": "GPL-3.0-or-later",
+      "permissions": [
+        "files.read-selected",
+        "files.write-selected"
+      ]
+    },
+    {
+      "id": "com.visualstudio.code",
+      "name": "Visual Studio Code",
+      "version": "current",
+      "kind": "flatpak",
+      "reference": "com.visualstudio.code",
+      "description": "Code editor and developer workspace.",
+      "publisher": "Microsoft",
+      "license": "MIT",
+      "permissions": [
+        "files.read-selected",
+        "files.write-selected",
+        "network.access"
+      ]
+    },
+    {
+      "id": "com.valvesoftware.Steam",
+      "name": "Steam",
+      "version": "current",
+      "kind": "flatpak",
+      "reference": "com.valvesoftware.Steam",
+      "description": "Game library and controller-first gaming client. Availability depends on architecture and GPU drivers.",
+      "publisher": "Valve",
+      "permissions": [
+        "network.access",
+        "files.read-selected",
+        "files.write-selected",
+        "gamepad.use"
+      ]
+    },
+    {
+      "id": "net.lutris.Lutris",
+      "name": "Lutris",
+      "version": "current",
+      "kind": "flatpak",
+      "reference": "net.lutris.Lutris",
+      "description": "Game library and compatibility runtime manager.",
+      "publisher": "Lutris Project",
+      "license": "GPL-3.0-or-later",
+      "permissions": [
+        "network.access",
+        "files.read-selected",
+        "files.write-selected",
+        "gamepad.use"
+      ]
+    },
+    {
+      "id": "com.heroicgameslauncher.hgl",
+      "name": "Heroic Games Launcher",
+      "version": "current",
+      "kind": "flatpak",
+      "reference": "com.heroicgameslauncher.hgl",
+      "description": "Game library launcher for supported PC storefronts.",
+      "publisher": "Heroic Games Launcher",
+      "license": "GPL-3.0-or-later",
+      "permissions": [
+        "network.access",
+        "files.read-selected",
+        "files.write-selected",
+        "gamepad.use"
+      ]
+    }
+  ]
+}

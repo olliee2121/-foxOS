@@ -1,0 +1,3 @@
+title olfoxOS (System B / rollback)
+efi /EFI/Linux/olfoxos-b.efi
+# Generated only after the inactive slot passes image signature verification.

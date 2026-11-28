@@ -1,0 +1,3 @@
+title olfoxOS Recovery
+efi /EFI/Linux/olfoxos-recovery.efi
+# Recovery deployment must be signed and verified before enabling this entry.

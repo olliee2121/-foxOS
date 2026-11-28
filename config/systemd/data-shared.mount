@@ -1,0 +1,14 @@
+[Unit]
+Description=olfoxOS shared documents volume
+After=data.mount
+Requires=data.mount
+Before=graphical.target
+
+[Mount]
+What=/dev/mapper/olfox-data
+Where=/data/shared
+Type=btrfs
+Options=defaults,noatime,compress=zstd,subvol=@shared
+
+[Install]
+WantedBy=local-fs.target

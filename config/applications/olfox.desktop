@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Olfox
+GenericName=Web Browser
+Comment=Integrated olfoxOS browser for websites, web apps and system web content
+Exec=olfox %u
+Icon=olfox-browser
+Terminal=false
+Type=Application
+Categories=Network;WebBrowser;
+MimeType=text/html;application/xhtml+xml;x-scheme-handler/http;x-scheme-handler/https;
+StartupNotify=true

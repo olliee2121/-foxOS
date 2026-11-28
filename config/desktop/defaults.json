@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "taskbarAutoHide": true,
+  "windowSnap": true,
+  "snapAssist": true,
+  "touchOptimized": "auto",
+  "reduceMotion": true,
+  "transparency": "balanced",
+  "shadowDepth": "subtle"
+}

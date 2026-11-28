@@ -1,0 +1,12 @@
+{
+  "schema": 2,
+  "id": "io.olfoxos.hello",
+  "name": "Hello olfoxOS",
+  "version": "1.0.0",
+  "runtime": "cli",
+  "entry": "bin/hello-om",
+  "publisher": "Local development example",
+  "publisherKeyId": "local-dev",
+  "permissions": [],
+  "files": {}
+}

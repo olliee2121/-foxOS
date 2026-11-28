@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=olfoxOS
+Description=olfoxOS animated startup screen
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/olfoxos
+ScriptFile=/usr/share/plymouth/themes/olfoxos/olfoxos.script

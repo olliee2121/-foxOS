@@ -1,0 +1,14 @@
+[Unit]
+Description=olfoxOS encrypted data volume
+After=systemd-cryptsetup@olfox\x2ddata.service
+Before=local-fs.target
+Requires=systemd-cryptsetup@olfox\x2ddata.service
+
+[Mount]
+What=/dev/mapper/olfox-data
+Where=/data
+Type=btrfs
+Options=defaults,noatime,compress=zstd,subvol=@data
+
+[Install]
+WantedBy=local-fs.target

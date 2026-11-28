@@ -1,0 +1,22 @@
+* { font-family: "Inter", "Noto Sans", sans-serif; font-size: 13px; }
+window, .om-root { background: #0c1219; color: #e8eef5; }
+.om-panel { background: rgba(15, 24, 34, 0.97); border: 1px solid #263749; border-radius: 16px; padding: 14px; }
+.om-card { background: #142130; border: 1px solid #253a4e; border-radius: 15px; padding: 16px; }
+.om-card:hover { background: #192b3d; border-color: #42617e; }
+.om-title { color: #f3f7fb; font-size: 23px; font-weight: 700; }
+.om-subtitle { color: #9eb0c2; font-size: 12px; }
+.om-muted { color: #94a6b8; }
+button { color: #eaf3fb; background: #1a2c3e; border: 1px solid #304a63; border-radius: 10px; padding: 9px 13px; }
+button:hover { background: #24415b; border-color: #4a789d; }
+button:active { background: #2b5b82; }
+button.primary { background: #176db1; border-color: #328ed5; color: white; font-weight: 700; }
+button.destructive { background: #602b35; border-color: #a64d5d; }
+entry, spinbutton, dropdown { background: #101b26; color: #f3f7fb; border: 1px solid #31495f; border-radius: 9px; padding: 9px; }
+list, row, separator { color: #e8eef5; }
+.om-pill { background: #203d54; color: #a9d8fa; border-radius: 100px; padding: 4px 9px; }
+.om-panel-button { padding: 7px 12px; border-radius: 11px; background: transparent; border-color: transparent; }
+.om-panel-button:hover { background: #223b52; }
+.om-nav { padding: 11px 14px; border-radius: 10px; text-align: left; }
+.om-nav.active { background: #1d5b8b; border-color: #398cc5; }
+.om-warning { color: #ffcc7b; background: #332a1d; border: 1px solid #66502e; border-radius: 12px; padding: 12px; }
+.om-good { color: #9de0c0; background: #17362e; border: 1px solid #2c6555; border-radius: 12px; padding: 12px; }

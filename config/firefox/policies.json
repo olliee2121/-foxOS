@@ -1,0 +1,16 @@
+{
+  "policies": {
+    "DisableTelemetry": true,
+    "DisablePocket": true,
+    "DisableFirefoxStudies": true,
+    "OfferToSaveLogins": true,
+    "PasswordManagerEnabled": true,
+    "UserMessaging": { "WhatsNew": false, "ExtensionRecommendations": false },
+    "ExtensionSettings": {
+      "ublock-origin@raymondhill.net": {
+        "installation_mode": "force_installed",
+        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi"
+      }
+    }
+  }
+}

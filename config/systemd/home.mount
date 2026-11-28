@@ -1,0 +1,14 @@
+[Unit]
+Description=olfoxOS encrypted per-account home folders
+After=data.mount
+Requires=data.mount
+Before=graphical.target
+
+[Mount]
+What=/dev/mapper/olfox-data
+Where=/home
+Type=btrfs
+Options=defaults,noatime,compress=zstd,subvol=@home
+
+[Install]
+WantedBy=local-fs.target

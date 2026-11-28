@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN" "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>olfoxOS</vendor>
+  <action id="org.olfoxos.system.inspect">
+    <description>Inspect protected olfoxOS system status</description>
+    <message>Administrator authentication is required to inspect protected system information.</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>auth_admin</allow_inactive><allow_active>auth_admin</allow_active></defaults>
+  </action>
+  <action id="org.olfoxos.system.repair">
+    <description>Repair an olfoxOS system deployment</description>
+    <message>Administrator authentication is required to repair the system deployment.</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>auth_admin</allow_inactive><allow_active>auth_admin</allow_active></defaults>
+  </action>
+  <action id="org.olfoxos.system.update">
+    <description>Install a signed olfoxOS system update</description>
+    <message>Administrator authentication is required to install a system update.</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>auth_admin</allow_inactive><allow_active>auth_admin</allow_active></defaults>
+  </action>
+  <action id="org.olfoxos.apps.manage">
+    <description>Manage shared application packages</description>
+    <message>Administrator authentication is required to install or remove shared apps.</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>auth_admin</allow_inactive><allow_active>auth_admin</allow_active></defaults>
+  </action>
+</policyconfig>

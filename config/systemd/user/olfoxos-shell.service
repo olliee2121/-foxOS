@@ -1,0 +1,22 @@
+[Unit]
+Description=olfoxOS custom desktop shell
+After=graphical-session-pre.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/olfox-shell shell
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=yes
+ProtectSystem=full
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+PrivateTmp=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+ReadWritePaths=%h/.config/olfoxos %h/.local/share/olfoxos %h/.cache/olfoxos %h/Downloads /run/user/%U
+
+[Install]
+WantedBy=graphical-session.target

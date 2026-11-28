@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "distribution": {"id":"my-fox-variant","name":"My Fox Variant","version":"0.1.0","vendor":"Your project"},
+  "base": {"family":"fedora","release":"45","desktop":"olfox-shell"},
+  "features": {"desktop":true,"tablet":true,"tv":false,"waydroid":false,"wineProton":false,"qemuUserEmulation":true},
+  "security": {"thirdPartySystemPermissions":false,"secureBootRequired":true,"systemDataSync":false},
+  "repositories": {"system":"https://example.invalid/replace-me","apps":"https://example.invalid/replace-me"},
+  "signing": {"privateKeyPath":"/path/outside-source-tree/to-your-private-key"}
+}

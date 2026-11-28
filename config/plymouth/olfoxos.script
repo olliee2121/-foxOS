@@ -1,0 +1,35 @@
+Window.SetBackgroundTopColor(0.035, 0.075, 0.11);
+Window.SetBackgroundBottomColor(0.025, 0.055, 0.08);
+
+logo_image = Image("olfox-symbol.png");
+logo_sprite = Sprite(logo_image);
+logo_sprite.SetX(Window.GetWidth() / 2 - logo_image.GetWidth() / 2);
+logo_sprite.SetY(Window.GetHeight() / 2 - logo_image.GetHeight() / 2 - 42);
+
+status_image = Image.Text("Starting olfoxOS", 0.88, 0.95, 0.97);
+status_sprite = Sprite(status_image);
+status_sprite.SetX(Window.GetWidth() / 2 - status_image.GetWidth() / 2);
+status_sprite.SetY(Window.GetHeight() / 2 + 190);
+
+progress_image = Image.Text("●  ●  ●", 0.30, 0.72, 0.81);
+progress_sprite = Sprite(progress_image);
+progress_sprite.SetX(Window.GetWidth() / 2 - progress_image.GetWidth() / 2);
+progress_sprite.SetY(Window.GetHeight() / 2 + 236);
+progress = 0;
+fun refresh_callback() {
+  if (progress < 1) progress = progress + 0.001;
+}
+fun progress_callback(duration, progress_value) {
+  progress = progress_value;
+  if (progress_value > 0.66) progress_sprite.SetOpacity(1.0);
+  else if (progress_value > 0.33) progress_sprite.SetOpacity(0.7);
+  else progress_sprite.SetOpacity(0.4);
+}
+fun message_callback(text) {
+  status_image = Image.Text(text, 0.70, 0.81, 0.87);
+  status_sprite.SetImage(status_image);
+  status_sprite.SetX(Window.GetWidth() / 2 - status_image.GetWidth() / 2);
+}
+Plymouth.SetRefreshFunction(refresh_callback);
+Plymouth.SetBootProgressFunction(progress_callback);
+Plymouth.SetMessageFunction(message_callback);

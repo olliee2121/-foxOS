@@ -1,0 +1,16 @@
+# Optional compatibility and creative features. These are not installed in the
+# base system image. Repository availability is deployment-specific:
+# - steam requires the RPM Fusion nonfree-steam repository.
+# - waydroid requires a separately maintained Fedora-compatible package source
+#   and kernel binder support; it is not guaranteed by Fedora's base repos.
+# - wine/lutris/obs/retroarch availability depends on enabled Fedora repos.
+# Enabling a package here does not imply its runtime is sandboxed by olfoxOS.
+waydroid
+wine
+winetricks
+steam
+lutris
+obs-studio
+retroarch
+ffmpeg-free
+libinput-utils

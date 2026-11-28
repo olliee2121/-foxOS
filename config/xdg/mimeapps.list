@@ -1,0 +1,11 @@
+[Default Applications]
+x-scheme-handler/http=olfox.desktop
+x-scheme-handler/https=olfox.desktop
+text/html=olfox.desktop
+application/xhtml+xml=olfox.desktop
+
+[Added Associations]
+x-scheme-handler/http=olfox.desktop;
+x-scheme-handler/https=olfox.desktop;
+text/html=olfox.desktop;
+application/xhtml+xml=olfox.desktop;

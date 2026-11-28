@@ -1,0 +1,28 @@
+name: Validate olfoxOS source
+
+on:
+  push:
+    paths:
+      - '**.go'
+      - '**.c'
+      - '**.h'
+      - '**.sh'
+      - 'build/**'
+      - 'config/**'
+      - 'packaging/**'
+      - 'editions/**'
+      - 'website/**'
+      - '.github/workflows/validate.yml'
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+      - name: Validate source and Go utilities
+        run: ./scripts/validate.sh

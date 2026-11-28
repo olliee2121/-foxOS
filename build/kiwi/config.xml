@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<image schemaversion="8.5" name="olfoxos" displayname="olfoxOS">
+  <description type="system">
+    <author>olfoxOS Project</author>
+    <contact>olfoxOS source project</contact>
+    <specification>Fedora 45 based Wayland OS with the custom olfox shell</specification>
+  </description>
+  <preferences>
+    <version>1.0.0</version>
+    <packagemanager>dnf</packagemanager>
+    <locale>nl_BE.UTF-8</locale>
+    <timezone>Europe/Brussels</timezone>
+    <keytable>be</keytable>
+    <type image="iso" primary="true" flags="dmsquash" filesystem="ext4"/>
+    <bootloader>grub2</bootloader>
+  </preferences>
+  <repository type="rpm-md">
+    <source path="https://download.fedoraproject.org/pub/fedora/linux/releases/45/Everything/x86_64/os/"/>
+    <source path="https://download.fedoraproject.org/pub/fedora/linux/updates/45/Everything/x86_64/"/>
+  </repository>
+  <packages type="bootstrap">
+    <package name="filesystem"/>
+    <package name="basesystem"/>
+    <package name="fedora-release-common"/>
+    <package name="fedora-repos"/>
+    <package name="systemd-sysupdate"/>
+    <package name="policycoreutils-python-utils"/>
+    <package name="bluez-libs"/>
+    <package name="pipewire-utils"/>
+    <package name="vulkan-tools"/>
+    <package name="xkbcomp"/>
+    <package name="fuse3"/>
+    <package name="fuse3-libs"/>
+    <package name="udisks2-lvm2"/>
+    <package name="firefox-langpacks"/>
+    <package name="qemu-device-display-virtio-gpu"/>
+  </packages>
+  <packages type="image">
+    <package name="bash"/>
+    <package name="coreutils"/>
+    <package name="util-linux"/>
+    <package name="systemd"/>
+    <package name="systemd-udev"/>
+    <package name="systemd-pam"/>
+    <package name="systemd-repart"/>
+    <package name="systemd-cryptenroll"/>
+    <package name="systemd-ukify"/>
+    <package name="systemd-boot-x64"/>
+    <package name="grub2-efi-x64"/>
+    <package name="shim-x64"/>
+    <package name="kernel"/>
+    <package name="kernel-modules"/>
+    <package name="kernel-modules-extra"/>
+    <package name="dracut"/>
+    <package name="selinux-policy-targeted"/>
+    <package name="polkit"/>
+    <package name="polkit-libs"/>
+    <package name="policycoreutils"/>
+    <package name="audit"/>
+    <package name="cryptsetup"/>
+    <package name="tpm2-tools"/>
+    <package name="mokutil"/>
+    <package name="fwupd"/>
+    <package name="NetworkManager"/>
+    <package name="firewalld"/>
+    <package name="bluez"/>
+    <package name="bluez-obexd"/>
+    <package name="linux-firmware"/>
+    <package name="alsa-sof-firmware"/>
+    <package name="pipewire"/>
+    <package name="pipewire-pulseaudio"/>
+    <package name="pipewire-alsa"/>
+    <package name="wireplumber"/>
+    <package name="labwc"/>
+    <package name="labwc-session"/>
+    <package name="gtk4"/>
+    <package name="gtk4-layer-shell"/>
+    <package name="greetd"/>
+    <package name="cage"/>
+    <package name="seatd"/>
+    <package name="mesa-dri-drivers"/>
+    <package name="mesa-vulkan-drivers"/>
+    <package name="mesa-va-drivers"/>
+    <package name="vulkan-loader"/>
+    <package name="xorg-x11-server-Xwayland"/>
+    <package name="wl-clipboard"/>
+    <package name="cliphist"/>
+    <package name="wlr-randr"/>
+    <package name="libinput"/>
+    <package name="xkeyboard-config"/>
+    <package name="fontconfig"/>
+    <package name="freetype"/>
+    <package name="noto-sans-fonts"/>
+    <package name="noto-emoji-fonts"/>
+    <package name="glibc-langpack-nl"/>
+    <package name="xdg-user-dirs"/>
+    <package name="xdg-utils"/>
+    <package name="xdg-desktop-portal"/>
+    <package name="xdg-desktop-portal-gtk"/>
+    <package name="flatpak"/>
+    <package name="gnome-keyring"/>
+    <package name="libsecret"/>
+    <package name="bubblewrap"/>
+    <package name="udisks2"/>
+    <package name="gvfs"/>
+    <package name="gvfs-mtp"/>
+    <package name="gvfs-smb"/>
+    <package name="android-tools"/>
+    <package name="btrfs-progs"/>
+    <package name="e2fsprogs"/>
+    <package name="dosfstools"/>
+    <package name="squashfs-tools"/>
+    <package name="zstd"/>
+    <package name="smartmontools"/>
+    <package name="nvme-cli"/>
+    <package name="parted"/>
+    <package name="lvm2"/>
+    <package name="rsync"/>
+    <package name="curl"/>
+    <package name="wget"/>
+    <package name="jq"/>
+    <package name="firefox"/>
+    <package name="clamav"/>
+    <package name="clamav-update"/>
+    <package name="qemu-kvm"/>
+    <package name="qemu-user"/>
+    <package name="qemu-user-binfmt"/>
+    <package name="qemu-system-x86-core"/>
+    <package name="qemu-ui-gtk"/>
+    <package name="libvirt"/>
+    <package name="libvirt-daemon-kvm"/>
+    <package name="libvirt-client"/>
+    <package name="qemu-img"/>
+    <package name="SDL2"/>
+    <package name="libusb1"/>
+    <package name="grim"/>
+    <package name="slurp"/>
+    <package name="wf-recorder"/>
+    <package name="swaybg"/>
+    <package name="brightnessctl"/>
+    <package name="power-profiles-daemon"/>
+    <package name="usbutils"/>
+    <package name="fprintd"/>
+    <package name="fprintd-pam"/>
+    <package name="pciutils"/>
+    <package name="plymouth"/>
+    <package name="plymouth-plugin-label"/>
+    <package name="systemd-sysupdate"/>
+    <package name="policycoreutils-python-utils"/>
+    <package name="bluez-libs"/>
+    <package name="pipewire-utils"/>
+    <package name="vulkan-tools"/>
+    <package name="xkbcomp"/>
+    <package name="fuse3"/>
+    <package name="fuse3-libs"/>
+    <package name="udisks2-lvm2"/>
+    <package name="firefox-langpacks"/>
+    <package name="qemu-device-display-virtio-gpu"/>
+  </packages>
+
+</image>

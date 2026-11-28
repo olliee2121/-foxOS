@@ -1,0 +1,12 @@
+{
+  "id": "olfoxos",
+  "name": "olfoxOS",
+  "version": "1.0.0",
+  "type": "consumer-image",
+  "base": "fedora-45",
+  "installerIso": true,
+  "defaults": {"theme":"dark","taskbarAutoHide":true,"cloudSync":false},
+  "systemPermissionsForThirdPartyApps": false,
+  "trustedSystemClient": "olfox",
+  "systemSyncAllowed": false
+}

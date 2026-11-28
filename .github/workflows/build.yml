@@ -1,0 +1,30 @@
+name: Build olfoxOS 1.0 development ISO
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-x86_64:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Podman
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y podman
+      - name: Build Fedora 45 image builder
+        run: sudo podman build -f Containerfile.fedora -t olfoxos-builder:45 .
+      - name: Build ISO
+        run: |
+          sudo podman run --rm --privileged \
+            -v "$GITHUB_WORKSPACE:/src" -w /src \
+            olfoxos-builder:45 /src/scripts/build-image.sh
+      - name: Upload ISO and checksums
+        uses: actions/upload-artifact@v4
+        with:
+          name: olfoxOS-1.0.0-x86_64-development
+          path: |
+            dist/olfoxOS-1.0.0-x86_64-development.iso
+            dist/olfoxOS-1.0.0-x86_64-development.iso.sha256
+          if-no-files-found: error

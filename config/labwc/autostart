@@ -1,0 +1,8 @@
+#!/bin/sh
+# Start the olfoxOS user shell after the Wayland compositor is ready.
+systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE 2>/dev/null || true
+systemctl --user start graphical-session.target 2>/dev/null || true
+systemctl --user start olfoxos-shell.service 2>/dev/null || /usr/bin/olfox-shell shell &
+if command -v swaybg >/dev/null 2>&1; then
+  swaybg -i /usr/share/backgrounds/olfoxos/wallpaper.png -m fill >/dev/null 2>&1 &
+fi

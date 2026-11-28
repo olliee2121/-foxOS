@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "edition": "olfoxos",
+  "locale": "nl_BE.UTF-8",
+  "timezone": "Europe/Brussels",
+  "keyboard": "be",
+  "appearance": { "theme": "dark", "accent": "ocean", "motion": "reduced-by-default", "transparency": "balanced", "shadowDepth": "subtle" },
+  "privacy": { "diagnosticUploads": false, "personalizedRecommendations": false, "cloudSync": false, "browserSync": false, "location": false, "crashUpload": false },
+  "security": { "autoLockMinutes": 5, "firewall": true, "automaticSecurityUpdates": true, "allowThirdPartySystemPermissions": false },
+  "desktop": { "taskbarAutoHide": true, "windowSnap": true, "touchMode": "auto", "reducedMotion": true },
+  "backup": { "remindAfterDays": 7, "includeDownloads": false, "includeAppSettings": true },
+  "cloud": { "provider": "none", "syncSystem": false }
+}
