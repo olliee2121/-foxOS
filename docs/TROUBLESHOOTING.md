@@ -1,27 +1,49 @@
-# Troubleshooting the AI integration
+# Troubleshooting and diagnostics
 
-## Service starts and immediately exits
+## Before collecting logs
 
-The service must run as an unprivileged user. Check the user journal and make sure the chosen loopback port is not already in use. The installer targets a systemd user session; systems without a user systemd instance must launch the binary manually.
+Record the olfoxOS version, Git commit, update channel, architecture, kernel version, firmware mode, display backend and the exact operation that failed. Include whether the problem repeats after a reboot. Do not include passwords, API keys, OAuth tokens, private keys or personal files in a support report.
 
-## The browser says the local request token is invalid
+## Go checks
 
-The request token is generated for one running service process. Reload the local app page after restarting the service. Do not script state-changing API calls without retrieving a fresh token from `/api/v1/session`.
+```sh
+go test ./...
+go test -race ./...
+go vet ./...
+```
 
-## The browser cannot connect to Ollama
+A failing package test should be reproduced with:
 
-The client allows only loopback HTTP URLs with an explicit port. Confirm Ollama is running locally. This is intentional; a remote Ollama host is not accepted by this build.
+```sh
+go test -run 'TestName' -count=1 ./path/to/package
+```
 
-## Cloud provider returns an error
+## Native SDK checks
 
-Check the provider selection, manually entered model ID, API key status and provider account limits. Credentials are stored via Secret Service. If the keyring is locked or unavailable, cloud mode cannot use a key. The app does not save credentials in a normal JSON file.
+```sh
+cmake -S sdk -B build/sdk -G Ninja -DCMAKE_BUILD_TYPE=Debug -DOFOX_WITH_LIBDRM=OFF
+cmake --build build/sdk --parallel
+ctest --test-dir build/sdk --output-on-failure
+```
 
-## MCP connection fails
+If CMake reports a missing compiler or build tool, install the C++20 compiler, CMake and Ninja. If a link error mentions DRM symbols, use the headless configuration above or install the matching libdrm development package.
 
-MCP configuration requires an absolute executable path. The path must exist, be executable and run as a standard user process. The demo server can be built with `go build -o ./dist/olfox-mcp-echo ./cmd/olfox-mcp-echo`.
+## Window service
 
-A successful connection only means the MCP handshake and tool discovery succeeded. It does not guarantee that the server is safe. Every MCP process runs with the user's permissions; this development build does not provide a mandatory kernel sandbox.
+Start with `--backend headless` and a temporary socket path. Do not request KMS output from a running desktop session unless the seat/device handoff is correctly configured. A screenshot-render test verifies rendering only; it does not prove the full desktop input loop or app lifecycle.
 
-## Collecting a report
+## Package build
 
-Use Help → Copy diagnostics. Add the page/action, exact safe error message and whether the problem is repeatable. Never include API keys, passwords, request tokens, chat prompts, private files or unredacted command arguments.
+```sh
+./scripts/package-devkit.sh
+```
+
+The script requires Go, CMake, a C++20 compiler, tar/gzip, zip and sha256sum. The build manifest explains which components were built and explicitly records that no bootable system image was generated.
+
+## Collecting a support report
+
+Prefer the built-in diagnostics bundle when available. Review it before sharing. Remove hostnames, usernames, serial numbers, network names and private paths unless they are necessary to reproduce the bug. Keep the original raw logs locally in case maintainers ask for a specific excerpt.
+
+## Safe fallback
+
+If an update fails, use the known-good boot slot or recovery environment. Do not run guessed partition commands, format disks, disable encryption or delete unknown system files as a troubleshooting shortcut. If recovery cannot identify the correct target partition, stop and preserve the device state for diagnosis.
