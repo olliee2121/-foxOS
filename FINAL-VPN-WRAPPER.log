@@ -1,0 +1,1 @@
+PASS: VPN wrapper routes WireGuard/OpenVPN imports and rejects unsupported files.

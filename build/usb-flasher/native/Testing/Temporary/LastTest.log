@@ -1,0 +1,35 @@
+Start testing: Nov 28 15:33 UTC
+----------------------------------------------------------
+1/2 Testing: ofx-flash-self-test
+1/2 Test: ofx-flash-self-test
+Command: "/mnt/data/olfoxos-next-update/build/usb-flasher/native/ofx-flash" "--self-test"
+Directory: /mnt/data/olfoxos-next-update/build/usb-flasher/native
+"ofx-flash-self-test" start time: Nov 28 15:33 UTC
+Output:
+----------------------------------------------------------
+PASS: native write/fsync/read-back primitive (temporary file only; no disk device accessed).
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"ofx-flash-self-test" end time: Nov 28 15:33 UTC
+"ofx-flash-self-test" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/2 Testing: rejects-non-block-device
+2/2 Test: rejects-non-block-device
+Command: "/usr/bin/bash" "/mnt/data/olfoxos-next-update/apps/usb-flasher/native/test-reject-char-device.sh" "/mnt/data/olfoxos-next-update/build/usb-flasher/native/ofx-flash" "/mnt/data/olfoxos-next-update/apps/usb-flasher/native/test-image.img"
+Directory: /mnt/data/olfoxos-next-update/build/usb-flasher/native
+"rejects-non-block-device" start time: Nov 28 15:33 UTC
+Output:
+----------------------------------------------------------
+PASS: helper rejected /dev/null before any write.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"rejects-non-block-device" end time: Nov 28 15:33 UTC
+"rejects-non-block-device" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 28 15:33 UTC

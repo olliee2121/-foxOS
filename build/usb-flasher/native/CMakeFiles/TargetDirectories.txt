@@ -1,0 +1,8 @@
+/mnt/data/olfoxos-next-update/build/usb-flasher/native/CMakeFiles/ofx-flash.dir
+/mnt/data/olfoxos-next-update/build/usb-flasher/native/CMakeFiles/test.dir
+/mnt/data/olfoxos-next-update/build/usb-flasher/native/CMakeFiles/edit_cache.dir
+/mnt/data/olfoxos-next-update/build/usb-flasher/native/CMakeFiles/rebuild_cache.dir
+/mnt/data/olfoxos-next-update/build/usb-flasher/native/CMakeFiles/list_install_components.dir
+/mnt/data/olfoxos-next-update/build/usb-flasher/native/CMakeFiles/install.dir
+/mnt/data/olfoxos-next-update/build/usb-flasher/native/CMakeFiles/install/local.dir
+/mnt/data/olfoxos-next-update/build/usb-flasher/native/CMakeFiles/install/strip.dir

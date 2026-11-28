@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=olfoxOS System Health
+GenericName=System Diagnostics
+Comment=Read-only system health and hardware diagnostics
+Exec=olfoxos-healthcheck
+Icon=utilities-system-monitor
+Terminal=true
+Type=Application
+Categories=System;Utility;

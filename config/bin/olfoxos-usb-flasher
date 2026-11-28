@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+JAVA="${OLFOXOS_JAVA:-/usr/lib/olfoxos/java-runtime/bin/java}"
+if [[ ! -x "$JAVA" ]]; then JAVA="$(command -v java || true)"; fi
+[[ -n "$JAVA" && -x "$JAVA" ]] || { echo 'A Java 21+ runtime is required.' >&2; exit 127; }
+exec "$JAVA" -jar /usr/share/olfoxos/usb-flasher/olfoxos-usb-flasher.jar "$@"

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "browser_engine": "Gecko via Firefox distribution",
+  "default_permission": "deny",
+  "web_content_is_untrusted": true,
+  "allowed_url_schemes": ["http", "https"],
+  "permissions": {
+    "open_external_url": "user_gesture_or_user_prompt",
+    "file_picker": "xdg_desktop_portal",
+    "downloads": "user_selected_directory",
+    "notifications": "user_prompt",
+    "clipboard_read": "user_gesture_and_user_prompt",
+    "clipboard_write": "user_gesture",
+    "network_status": "coarse_status_only",
+    "vpn_profile_list": "deny",
+    "vpn_profile_change": "deny",
+    "secret_service": "deny",
+    "shell": "deny",
+    "system_commands": "deny",
+    "raw_devices": "deny",
+    "kernel_interfaces": "deny",
+    "system_settings": "deny"
+  },
+  "bridges": {
+    "native_messaging": "allowlisted_manifest_only",
+    "mcp": "separate_broker_with_per_call_confirmation",
+    "system_api": "not_yet_implemented"
+  },
+  "enforcement_status": "policy_contract_only_not_an_enforcement_service"
+}

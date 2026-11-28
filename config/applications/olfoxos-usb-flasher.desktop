@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=olfoxOS USB Flasher
+Comment=Verify and write operating-system images to removable USB drives
+Exec=/usr/bin/olfoxos-usb-flasher
+Terminal=false
+Categories=System;Utility;

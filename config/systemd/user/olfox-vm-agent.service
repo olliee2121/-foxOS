@@ -1,0 +1,24 @@
+[Unit]
+Description=olfoxOS local web VM control agent
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+EnvironmentFile=%h/.config/olfoxos/vm-agent.env
+ExecStart=/usr/bin/olfox-vm-agent --listen=127.0.0.1:9418 --origin=${OLFOX_WEBSITE_ORIGIN}
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+LockPersonality=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+ReadWritePaths=%h/.local/share/om/vms
+
+[Install]
+WantedBy=default.target

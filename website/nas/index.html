@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light">
+  <title>NAS Control Centre · olfoxOS</title><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="../control.css">
+</head>
+<body>
+<header class="bar"><div class="wrap bar-inner"><a class="logo" href="../index.html">olfox<span>OS</span></a><nav class="nav"><a href="../features/">Features</a><a href="../docs/">Documentation</a><a href="../vm/">Virtual machines</a><a href="../downloads.html">Downloads</a><a class="button secondary" href="https://github.com/olliee2121/-foxOS">GitHub ↗</a></nav></div></header>
+<main class="control-shell">
+  <section class="control-hero"><div class="eyebrow">Website-only NAS management</div><h1>Your storage, in one control room.</h1><p>Pair multiple NAS devices, check their health and storage, browse configured shares, transfer files and manage explicitly allowlisted user services. NAS management lives on this website only. No NAS manager desktop app or OS settings panel is added.</p><div class="control-note">Each NAS must run the optional rootless <code>olfox-nas-agent</code> and have a valid HTTPS certificate when accessed over your network. The browser connects directly to the NAS address. Pairing tokens stay in memory for this tab and are never saved in browser storage.</div></section>
+  <section class="control-grid">
+    <article class="control-card"><h2>Pair a NAS</h2><form id="pair-form" class="control-form"><label>NAS ID<input id="nas-id" placeholder="32-character ID from nas-agent init" minlength="32" maxlength="32" required></label><label>Display name<input id="nas-name" placeholder="Home NAS" maxlength="40" required></label><label>NAS HTTPS address<input id="nas-url" placeholder="https://nas.example:9419" required></label><label>One-time displayed pairing token<input id="nas-token" type="password" autocomplete="off" placeholder="Paste token from NAS setup" required></label><button class="primary" type="submit">Pair and connect</button></form><div id="pair-status" class="control-status" role="status">No NAS connected.</div></article>
+    <article class="control-card"><h2>Saved NAS addresses</h2><p class="control-muted">Only NAS IDs, labels and addresses are saved. Tokens are intentionally not stored.</p><label class="control-form">Known NAS devices<select id="nas-list"><option value="">No saved NAS addresses</option></select></label><div class="control-actions"><button id="reconnect-nas" class="control-button" type="button">Reconnect (enter token)</button><button id="forget-nas" class="control-button danger" type="button">Forget address</button></div><div class="control-status" id="saved-status"></div></article>
+  </section>
+  <section id="nas-workspace" class="control-hidden">
+    <div class="control-grid">
+      <article class="control-card"><h2>NAS health</h2><div class="control-kpi" id="nas-hostname">Not connected</div><p class="control-muted" id="nas-meta">Connect to load live status.</p><div id="nas-health" class="control-status"></div></article>
+      <article class="control-card"><h2>Storage capacity</h2><div id="nas-storage" class="control-muted">No storage data.</div></article>
+    </div>
+    <section class="control-grid">
+      <article class="control-card"><h2>Share browser</h2><label class="control-form">Share<select id="share-select"><option value="">Choose a share</option></select></label><div id="file-path" class="control-breadcrumb"></div><div class="control-toolbar"><button id="file-up" class="control-button" type="button">Up one folder</button><button id="refresh-files" class="control-button" type="button">Refresh</button></div><div id="file-list" class="control-muted">Select a configured share.</div><form id="nas-upload-form" class="control-form" style="margin-top:15px"><label>Upload file into this folder<input id="nas-upload-file" type="file" required></label><button class="primary" type="submit">Upload file</button></form><div class="control-progress"><span id="nas-upload-progress"></span></div><div id="file-status" class="control-status"></div></article>
+      <article class="control-card"><h2>NAS services</h2><p class="control-muted">Only user services explicitly listed in the NAS agent configuration appear here. No shell or arbitrary command endpoint is exposed.</p><div id="service-list" class="control-muted">No service data.</div></article>
+    </section>
+  </section>
+  <section class="control-card"><h2>Connection rules</h2><p class="control-muted">For access away from home, connect through your VPN or private network first. Do not expose the NAS agent directly to the public internet. The agent enforces an exact website-origin allowlist, token authentication, configured share roots and fixed service allowlists. It has no endpoint for deleting files, running arbitrary commands, changing disks or powering off the NAS.</p><p><a class="textlink" href="../docs/nas-web-control.html">Read the NAS web-control setup guide →</a></p></section>
+</main>
+<footer class="wrap footer">olfoxOS NAS Control Centre · Website-only NAS management. Not a cloud relay.</footer>
+<script src="app.js" defer></script>
+</body></html>

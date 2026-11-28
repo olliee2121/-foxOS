@@ -1,0 +1,5 @@
+PASS: VPN profile parser preserves escaped names and filters non-VPN links.
+VPN manager build completed:
+  README.md (2408 bytes)
+  bin/ofx-vpn (2242 bytes)
+  olfoxos-vpn-manager.jar (11497 bytes)

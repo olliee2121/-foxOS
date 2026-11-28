@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light">
+  <title>Virtual machines · olfoxOS</title><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="../control.css">
+</head>
+<body>
+<header class="bar"><div class="wrap bar-inner"><a class="logo" href="../index.html">olfox<span>OS</span></a><nav class="nav"><a href="../features/">Features</a><a href="../docs/">Documentation</a><a href="../downloads.html">Downloads</a><a href="../nas/">NAS Control</a><a class="button secondary" href="https://github.com/olliee2121/-foxOS">GitHub ↗</a></nav></div></header>
+<main class="control-shell">
+  <section class="control-hero"><div class="eyebrow">Web VM workspace</div><h1>Your images, your virtual machines.</h1><p>Choose an ISO or virtual disk image from your computer, import it into your private VM library, then create and manage QEMU virtual machines. File selection and transfer happen in this browser; the local VM agent stores imported media on this computer.</p><div class="control-note">This website needs the optional <code>olfox-vm-agent</code> running on the computer that should host the VMs. The agent binds to loopback only. It does not expose your VM controls to the public internet.</div></section>
+  <section class="control-grid">
+    <article class="control-card"><h2>1. Connect this computer</h2><form id="connect-form" class="control-form"><label>Local agent address<input id="agent-url" value="http://127.0.0.1:9418" required></label><button class="primary" type="submit">Connect to VM agent</button></form><div id="connect-status" class="control-status" role="status">Not connected.</div><div id="agent-capabilities" class="control-muted"></div></article>
+    <article class="control-card"><h2>2. Import from this computer</h2><form id="upload-form" class="control-form"><label>Image type<select id="media-kind"><option value="installer">Installer ISO</option><option value="disk">Existing virtual disk</option></select></label><label>Select ISO or disk file<input id="media-file" type="file" accept=".iso,.img,.raw,.qcow2,.vdi,.vhd,.vhdx,.vmdk" required></label><button class="primary" type="submit">Import selected file</button></form><div class="control-progress"><span id="upload-progress"></span></div><div id="upload-status" class="control-status" role="status">ISO files and virtual disk images are stored privately in your local VM library. Maximum upload: 16 GiB.</div></article>
+  </section>
+  <section class="control-grid">
+    <article class="control-card"><h2>3. Create a VM</h2><form id="create-form" class="control-form"><label>VM name<input id="vm-name" placeholder="linux-lab" minlength="2" maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9_-]{1,31}" required></label><div class="control-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));margin:0"><label>CPU cores<input id="vm-cpus" type="number" min="1" max="16" value="2" required></label><label>Memory (MiB)<input id="vm-memory" type="number" min="512" max="8192" step="256" value="2048" required></label><label>Disk size (GiB)<input id="vm-disk" type="number" min="8" max="256" value="32" required></label></div><label>Attach installer ISO<select id="installer-select"><option value="">No installer ISO</option></select></label><label>Import an existing boot disk (optional)<select id="disk-select"><option value="">Create a blank disk</option></select></label><button class="primary" type="submit">Create virtual machine</button></form><div id="create-status" class="control-status" role="status"></div></article>
+    <article class="control-card"><h2>4. Your virtual machines</h2><div class="control-toolbar"><button class="control-button" id="refresh-vms" type="button">Refresh</button><span class="control-muted">QEMU opens its display in a local window when started.</span></div><div id="vm-list" class="control-muted">Connect to the local VM agent to load your VMs.</div></article>
+  </section>
+  <section class="control-card"><h2>Imported media library</h2><p class="control-muted">Only media uploaded to this local agent appears here. Original files on your computer are not moved or deleted.</p><div id="media-list" class="control-muted">No media loaded.</div></section>
+</main>
+<footer class="wrap footer">olfoxOS VM workspace · QEMU control stays on your computer.</footer>
+<script src="app.js" defer></script>
+</body></html>

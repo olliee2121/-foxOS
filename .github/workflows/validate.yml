@@ -8,7 +8,9 @@ on:
       - '**.cpp'
       - '**.hpp'
       - '**.h'
+      - '**.java'
       - '**.sh'
+      - 'apps/**'
       - 'sdk/**'
       - 'cmd/**'
       - 'internal/**'
@@ -27,16 +29,17 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-24.04
+    timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-go@v7
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
         with:
           go-version-file: go.mod
           cache: false
-      - name: Install native build tools
+      - name: Install native and Java tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends cmake ninja-build g++
+          sudo apt-get install -y --no-install-recommends cmake ninja-build g++ python3 jq openjdk-21-jdk-headless
       - name: Check Go module namespace
         run: |
           grep -Fxq 'module github.com/olliee2121/olfoxos' go.mod
@@ -48,6 +51,25 @@ jobs:
           go vet ./...
       - name: Metadata script unit tests
         run: python3 -m unittest discover -s scripts/tests -v
+      - name: Build compact Java desktop runtime
+        run: bash scripts/build-java-runtime.sh
+      - name: Test compact Java desktop runtime
+        run: bash tests/test-java-runtime.sh
+      - name: Build and test USB flasher
+        run: bash scripts/build-usb-flasher.sh
+      - name: Build and test VPN manager
+        run: bash scripts/build-vpn-manager.sh
+      - name: Build local VM and NAS web-control agents
+        run: bash scripts/build-web-agents.sh
+      - name: Test website VM and NAS controls
+        run: bash tests/test-web-control.sh
+      - name: Test OS integration wrappers
+        run: |
+          bash tests/test-vpn-wrapper.sh
+          bash tests/test-browser-launcher.sh
+          bash tests/test-kernel-config.sh
+          bash tests/test-cloud-workflow.sh
+          bash tests/test-maintenance-tools.sh
       - name: Native headless compositor checks
         run: |
           cmake -S sdk -B build/validate-sdk -G Ninja \
@@ -55,4 +77,4 @@ jobs:
           cmake --build build/validate-sdk --parallel
           ctest --test-dir build/validate-sdk --output-on-failure --no-tests=error
       - name: Shell syntax
-        run: find scripts -type f -name '*.sh' -print0 | xargs -0 -r -n1 bash -n
+        run: find scripts apps/vpn config/bin tests apps/usb-flasher/native -type f -name '*.sh' -print0 | xargs -0 -r -n1 bash -n

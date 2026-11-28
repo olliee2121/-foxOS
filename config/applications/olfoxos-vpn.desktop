@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=olfoxOS VPN Manager
+Comment=Import and manage VPN profiles using NetworkManager
+Exec=/usr/bin/olfoxos-vpn
+Terminal=false
+Categories=Network;Settings;

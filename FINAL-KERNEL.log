@@ -1,0 +1,2 @@
+PASS: kernel config meets the olfoxOS desktop feature baseline.
+PASS: kernel baseline checker accepts valid and rejects incomplete configs.

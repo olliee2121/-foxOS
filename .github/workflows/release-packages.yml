@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: Optional package version override (for example 1.5.0-rc1)
+        description: Optional package version override (for example 1.6.1-rc1)
         required: false
         type: string
 
@@ -23,26 +23,43 @@ jobs:
   build:
     name: Test and build downloadable development packages
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - name: Check out source
-        uses: actions/checkout@v7
+        uses: actions/checkout@v5
 
       - name: Set up Go
-        uses: actions/setup-go@v7
+        uses: actions/setup-go@v6
         with:
           go-version-file: go.mod
-          # This repository intentionally has no go.sum. Disable module caching
-          # instead of asking setup-go to restore a cache from a missing file.
+          # No go.sum currently exists. Do not ask setup-go to hash a missing file.
           cache: false
 
-      - name: Install native build tools
+      - name: Install build tools
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            cmake ninja-build g++ tar gzip zip coreutils
+            cmake ninja-build g++ tar gzip zip coreutils python3 jq openjdk-21-jdk-headless
 
-      - name: Build and verify packages
+      - name: Build compact Java desktop runtime
+        run: bash scripts/build-java-runtime.sh
+
+      - name: Build and test USB flasher
+        shell: bash
+        run: bash scripts/build-usb-flasher.sh
+
+      - name: Build and test VPN manager
+        shell: bash
+        run: bash scripts/build-vpn-manager.sh
+
+      - name: Test maintenance and recovery tools
+        run: bash tests/test-maintenance-tools.sh
+
+      - name: Test website VM and NAS controls
+        run: bash tests/test-web-control.sh
+
+
+      - name: Build and verify developer packages
         env:
           OLFOX_VERSION: ${{ github.event.inputs.version }}
           GITHUB_SHA: ${{ github.sha }}
@@ -56,9 +73,10 @@ jobs:
           bash scripts/package-devkit.sh
           version="${OLFOX_VERSION:-$(tr -d '\r\n' < VERSION)}"
           (cd dist && sha256sum --check "olfoxOS-${version}-SHA256SUMS.txt")
+          (cd dist && sha256sum --check "olfoxOS-${version}-WEB-CONTROL-SHA256SUMS.txt")
 
       - name: Upload packages and build manifest
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: olfoxOS-packages-${{ github.sha }}
           if-no-files-found: error
@@ -69,6 +87,11 @@ jobs:
             dist/*SHA256SUMS.txt
             dist/*BUILD-MANIFEST.json
             dist/*KERNEL-TRACKS.json
+            dist/java-runtime/**
+            dist/usb-flasher/**
+            dist/vpn-manager/**
+            dist/web-agents/**
+            dist/nas-agent/**
 
   publish-release:
     name: Publish tagged GitHub Release
@@ -79,7 +102,7 @@ jobs:
       contents: write
     steps:
       - name: Download verified build outputs
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           name: olfoxOS-packages-${{ github.sha }}
           path: dist
@@ -96,10 +119,5 @@ jobs:
             echo 'No package artifacts were downloaded.' >&2
             exit 1
           fi
-          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
-            gh release upload "$RELEASE_TAG" "${files[@]}" --clobber
-          else
-            gh release create "$RELEASE_TAG" "${files[@]}" \
-              --title "olfoxOS ${RELEASE_TAG#v}" \
-              --generate-notes
-          fi
+          gh release view "$RELEASE_TAG" >/dev/null 2>&1 || gh release create "$RELEASE_TAG" --title "olfoxOS ${RELEASE_TAG#v}" --generate-notes
+          gh release upload "$RELEASE_TAG" "${files[@]}" --clobber

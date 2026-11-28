@@ -6,7 +6,7 @@
     <specification>Fedora 45 based Wayland OS with the custom olfox shell</specification>
   </description>
   <preferences>
-    <version>1.0.0</version>
+    <version>1.6.0</version>
     <packagemanager>dnf</packagemanager>
     <locale>nl_BE.UTF-8</locale>
     <timezone>Europe/Brussels</timezone>
@@ -62,6 +62,21 @@
     <package name="mokutil"/>
     <package name="fwupd"/>
     <package name="NetworkManager"/>
+    <package name="NetworkManager-openvpn"/>
+    <package name="NetworkManager-wireguard"/>
+    <package name="openvpn"/>
+    <package name="wireguard-tools"/>
+    <package name="power-profiles-daemon"/>
+    <package name="NetworkManager-openvpn"/>
+    <package name="NetworkManager-wireguard"/>
+    <package name="openvpn"/>
+    <package name="wireguard-tools"/>
+    <package name="power-profiles-daemon"/>
+    <package name="NetworkManager-openvpn"/>
+    <package name="NetworkManager-openvpn-gnome"/>
+    <package name="wireguard-tools"/>
+    <package name="nm-connection-editor"/>
+    <package name="openvpn"/>
     <package name="firewalld"/>
     <package name="bluez"/>
     <package name="bluez-obexd"/>
@@ -157,5 +172,4 @@
     <package name="firefox-langpacks"/>
     <package name="qemu-device-display-virtio-gpu"/>
   </packages>
-
 </image>

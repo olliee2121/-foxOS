@@ -1,0 +1,27 @@
+[Unit]
+Description=olfoxOS rootless NAS web-control agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/olfox-nas-agent serve --config=%h/.config/olfoxos/nas-agent.json --listen=0.0.0.0:9419 --tls-cert=%h/.config/olfoxos/tls/nas-agent.crt --tls-key=%h/.config/olfoxos/tls/nas-agent.key
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+LockPersonality=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+SystemCallArchitectures=native
+UMask=0077
+# Add every configured share path here. Keep this list as narrow as possible.
+ReadWritePaths=/srv/nas/media
+
+[Install]
+WantedBy=default.target

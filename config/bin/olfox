@@ -1,72 +1,115 @@
 #!/usr/bin/env bash
 set -euo pipefail
+
 usage() {
   cat <<'HELP'
-Olfox integrated browser
+Olfox integrated browser launcher
 
   olfox [URL]
   olfox --webapp URL
+  olfox --private [URL]
   olfox --profile NAME [URL]
   olfox --list-profiles
 
-Olfox is the default handler for OS web surfaces. Its system-webapp profile is
-separate from the user's normal browsing profile; it does not run as root.
+The browser runs unprivileged. Private and system-webapp profiles are temporary
+and deleted after Firefox exits. Web pages never receive system privileges.
 HELP
 }
+
+[[ "${EUID:-$(id -u)}" -ne 0 ]] || { echo 'olfox: refusing to run the browser as root' >&2; exit 1; }
 home="${HOME:?HOME is not set}"
 root="${XDG_DATA_HOME:-$home/.local/share}/olfoxos/browser/profiles"
 profile="default"
 webapp=0
+private=0
 url=""
 while (($#)); do
   case "$1" in
     --help|-h) usage; exit 0 ;;
-    --list-profiles) printf '%s\n' 'default'; exit 0 ;;
-    --profile) [[ $# -ge 2 ]] || { echo 'olfox: --profile requires a name' >&2; exit 2; }; profile="$2"; shift 2 ;;
-    --webapp) webapp=1; [[ $# -ge 2 ]] || { echo 'olfox: --webapp requires a URL' >&2; exit 2; }; url="$2"; shift 2 ;;
-    --) shift; if (($#)); then url="$1"; shift; fi ;;
+    --list-profiles)
+      if [[ -d "$root" && ! -L "$root" ]]; then find "$root" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort; else printf '%s\n' default; fi
+      exit 0
+      ;;
+    --profile)
+      [[ $# -ge 2 ]] || { echo 'olfox: --profile requires a name' >&2; exit 2; }
+      profile="$2"; shift 2
+      ;;
+    --webapp)
+      webapp=1
+      [[ $# -ge 2 ]] || { echo 'olfox: --webapp requires a URL' >&2; exit 2; }
+      url="$2"; shift 2
+      ;;
+    --private) private=1; shift ;;
+    --)
+      shift
+      if (($#)); then url="$1"; shift; fi
+      ;;
     -*) echo "olfox: unsupported option $1" >&2; exit 2 ;;
     *) url="$1"; shift ;;
   esac
 done
+
 if [[ "$profile" == "system-webapps" ]]; then
   echo 'olfox: the system-webapp profile is reserved for managed web surfaces' >&2
   exit 2
 fi
-case "$profile" in
-  default|[a-zA-Z0-9_-][a-zA-Z0-9_-][a-zA-Z0-9_-]*) ;;
-  *) echo 'olfox: invalid profile name' >&2; exit 2 ;;
-esac
+if [[ ! "$profile" =~ ^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$ ]]; then
+  echo 'olfox: profile names must be 1-32 letters, digits, underscore or hyphen' >&2
+  exit 2
+fi
+if ((webapp && private)); then
+  echo 'olfox: --webapp and --private are separate isolated modes; choose one' >&2
+  exit 2
+fi
 if [[ -n "$url" ]]; then
-  case "$url" in https://*|http://localhost*|http://127.0.0.1*) ;; *) echo 'olfox: only HTTPS URLs and loopback HTTP URLs are accepted by the system launcher' >&2; exit 2 ;; esac
+  case "$url" in
+    https://*|http://*) ;;
+    *) echo 'olfox: only http:// and https:// URLs can be opened by the browser launcher' >&2; exit 2 ;;
+  esac
 fi
-if ((webapp)); then
-  runtime="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
-  [[ -d "$runtime" && -O "$runtime" ]] || { echo 'olfox: private user runtime directory is unavailable' >&2; exit 1; }
-  profile_root="$runtime/olfoxos"
-  if [[ -L "$profile_root" ]]; then
-    echo 'olfox: refusing a symlinked private profile directory' >&2
-    exit 1
-  fi
-  install -d -m 0700 "$profile_root"
-  chmod 0700 "$profile_root"
-  profile="$(mktemp -d "$profile_root/webapp-profile.XXXXXX")"
-  chmod 0700 "$profile"
-  trap 'rm -rf -- "$profile"' EXIT HUP INT TERM
-else
-  profile="$root/$profile"
-  mkdir -p "$profile"
-  chmod 700 "$root" "$profile"
-fi
+
 firefox_bin="${OLFOX_FIREFOX_BIN:-firefox}"
 command -v "$firefox_bin" >/dev/null 2>&1 || { echo 'olfox: Firefox runtime is not installed' >&2; exit 127; }
-args=(--no-remote --new-instance --profile "$profile")
+
+if ((webapp || private)); then
+  runtime="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+  [[ -d "$runtime" && -O "$runtime" && ! -L "$runtime" ]] || { echo 'olfox: private user runtime directory is unavailable or unsafe' >&2; exit 1; }
+  profile_root="$runtime/olfoxos"
+  [[ ! -L "$profile_root" ]] || { echo 'olfox: refusing a symlinked private profile directory' >&2; exit 1; }
+  install -d -m 0700 "$profile_root"
+  chmod 0700 "$profile_root"
+  [[ -O "$profile_root" ]] || { echo 'olfox: private profile directory is not owned by this user' >&2; exit 1; }
+  profile_dir="$(mktemp -d "$profile_root/profile.XXXXXX")"
+  chmod 0700 "$profile_dir"
+  cat > "$profile_dir/user.js" <<'PREFS'
+user_pref("browser.privatebrowsing.autostart", true);
+user_pref("browser.formfill.enable", false);
+user_pref("signon.rememberSignons", false);
+user_pref("browser.download.useDownloadDir", false);
+user_pref("privacy.trackingprotection.enabled", true);
+PREFS
+  chmod 0600 "$profile_dir/user.js"
+  trap 'rm -rf -- "$profile_dir"' EXIT HUP INT TERM
+else
+  [[ ! -L "$root" ]] || { echo 'olfox: refusing a symlinked profile root' >&2; exit 1; }
+  install -d -m 0700 "$root"
+  [[ -O "$root" ]] || { echo 'olfox: browser profile root is not owned by this user' >&2; exit 1; }
+  chmod 0700 "$root"
+  profile_dir="$root/$profile"
+  [[ ! -L "$profile_dir" ]] || { echo 'olfox: refusing a symlinked browser profile' >&2; exit 1; }
+  install -d -m 0700 "$profile_dir"
+  [[ -O "$profile_dir" ]] || { echo 'olfox: browser profile is not owned by this user' >&2; exit 1; }
+  chmod 0700 "$profile_dir"
+fi
+
+args=(--no-remote --new-instance --profile "$profile_dir")
 if [[ -n "$url" ]]; then args+=(--new-window "$url"); fi
-if ((webapp)); then
+if ((webapp)); then args+=(--kiosk); fi
+if ((webapp || private)); then
   set +e
   "$firefox_bin" "${args[@]}"
   status=$?
-  rm -rf -- "$profile"
+  rm -rf -- "$profile_dir"
   exit "$status"
 fi
 exec "$firefox_bin" "${args[@]}"

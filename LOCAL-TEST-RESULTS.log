@@ -1,0 +1,70 @@
+olfoxOS 1.6.0 local integration checks
+UTC 2026-11-28 15:30:32
+
+== USB flasher build, Java tests, native C++ build and CTest ==
+PASS: OFXIMG header, compression, checksum, round trip and demo fixture tests.
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /mnt/data/olfoxos-next-update/build/usb-flasher/native
+[1/2] Building CXX object CMakeFiles/ofx-flash.dir/ofx-flash.cpp.o
+[2/2] Linking CXX executable ofx-flash
+Internal ctest changing into directory: /mnt/data/olfoxos-next-update/build/usb-flasher/native
+Test project /mnt/data/olfoxos-next-update/build/usb-flasher/native
+    Start 1: ofx-flash-self-test
+1/2 Test #1: ofx-flash-self-test ..............   Passed    0.00 sec
+    Start 2: rejects-non-block-device
+2/2 Test #2: rejects-non-block-device .........   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   0.01 sec
+Created NON-BOOTABLE test fixture: /mnt/data/olfoxos-next-update/dist/usb-flasher/olfoxos-usb-flasher-demo.ofximg
+Raw bytes: 2097152
+Container bytes: 2252
+SHA-256: 544d1a56171d42ac2e258ff5d8dbdb7bf8a5199606bf1708e3f4e03e2c6b57b0
+PASS: container checksum and lengths verified.
+USB flasher build completed:
+  README.md (5396 bytes)
+  SHA256SUMS.txt (653 bytes)
+  native/linux/CMakeLists.txt (639 bytes)
+  native/linux/ofx-flash (46904 bytes)
+  native/linux/ofx-flash.cpp (12916 bytes)
+  native/windows/windows-flash.ps1 (4718 bytes)
+  olfoxos-usb-flasher-demo.ofximg (2252 bytes)
+  olfoxos-usb-flasher.jar (26742 bytes)
+
+== VPN manager Java build/parser test ==
+PASS: VPN profile parser preserves escaped names and filters non-VPN links.
+VPN manager build completed:
+  README.md (2408 bytes)
+  bin/ofx-vpn (2242 bytes)
+  olfoxos-vpn-manager.jar (11497 bytes)
+
+== VPN profile import wrapper tests ==
+PASS: VPN wrapper routes WireGuard/OpenVPN imports and rejects unsupported files.
+
+== Browser launcher safety tests ==
+PASS: browser URL schemes, private-profile cleanup, permissions and symlink guards.
+
+== Kernel config validator tests ==
+PASS: kernel config meets the olfoxOS desktop feature baseline.
+PASS: kernel baseline checker accepts valid and rejects incomplete configs.
+
+== Shell syntax ==
+PASS: shell syntax checks
+
+== XML/JSON source validation ==
+PASS JSON config/browser/system-integration-policy.json
+PASS XML build/kiwi/config.xml
+
+== Workflow YAML parse ==
+PASS YAML .github/workflows/release-packages.yml
+PASS YAML .github/workflows/validate.yml
+
+ALL AVAILABLE LOCAL INTEGRATION CHECKS PASSED

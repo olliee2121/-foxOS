@@ -1,0 +1,71 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+usage() {
+  cat <<'HELP'
+olfoxOS VPN profile manager (NetworkManager backend)
+
+Usage:
+  ofx-vpn status
+  ofx-vpn list
+  ofx-vpn import <wireguard.conf|openvpn.ovpn>
+  ofx-vpn connect <profile-name>
+  ofx-vpn disconnect <profile-name>
+
+The command imports user-supplied profiles into NetworkManager. It never asks
+for, prints, uploads or stores your provider password/API token itself.
+HELP
+}
+
+need_nm() {
+  command -v nmcli >/dev/null 2>&1 || { echo 'NetworkManager (nmcli) is not installed or running.' >&2; exit 2; }
+  nmcli general status >/dev/null
+}
+
+case "${1:-}" in
+  status)
+    need_nm
+    echo 'Active network connections:'
+    nmcli --terse --escape yes --fields NAME,TYPE,DEVICE connection show --active
+    echo
+    echo 'VPN device state:'
+    nmcli --terse --fields DEVICE,TYPE,STATE device status | awk -F: '$2 == "wireguard" || $2 == "tun" || $2 == "tap" {print}'
+    ;;
+  list)
+    need_nm
+    nmcli --terse --escape yes --fields NAME,TYPE,AUTOCONNECT connection show |
+      awk -F: '$2 == "wireguard" || $2 == "vpn" {print}'
+    ;;
+  import)
+    need_nm
+    [[ $# -eq 2 ]] || { usage >&2; exit 2; }
+    config="$2"
+    [[ -f "$config" && -r "$config" ]] || { echo 'Configuration file is not readable.' >&2; exit 2; }
+    case "${config,,}" in
+      *.conf)
+        if ! grep -Eq '^\[Interface\][[:space:]]*$' "$config" || ! grep -Eq '^\[Peer\][[:space:]]*$' "$config"; then
+          echo 'The .conf file does not look like a WireGuard profile.' >&2; exit 2
+        fi
+        exec nmcli connection import type wireguard file "$config"
+        ;;
+      *.ovpn)
+        if ! grep -Eq '^(client|remote|dev)[[:space:]]' "$config"; then
+          echo 'The .ovpn file does not look like an OpenVPN profile.' >&2; exit 2
+        fi
+        exec nmcli connection import type openvpn file "$config"
+        ;;
+      *) echo 'Only standard WireGuard .conf and OpenVPN .ovpn profile files are supported.' >&2; exit 2 ;;
+    esac
+    ;;
+  connect)
+    need_nm
+    [[ $# -eq 2 ]] || { usage >&2; exit 2; }
+    exec nmcli connection up id "$2"
+    ;;
+  disconnect)
+    need_nm
+    [[ $# -eq 2 ]] || { usage >&2; exit 2; }
+    exec nmcli connection down id "$2"
+    ;;
+  *) usage; exit 2 ;;
+esac
