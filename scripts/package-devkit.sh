@@ -37,10 +37,9 @@ while IFS= read -r -d '' script; do bash -n "$script"; done < <(find scripts -ty
 
 printf '\n== Build source-backed Go command suite for all target architectures ==\n'
 for arch in amd64 arm64 riscv64; do
-  OLFOX_GOARCH="$arch" OLFOX_GO_OUT_DIR="$ROOT/dist/bin/$arch" ./scripts/build-go-tools.sh
+  OLFOX_GOARCH="$arch" OLFOX_GO_OUT_DIR="$ROOT/dist/bin/$arch" bash ./scripts/build-go-tools.sh
 done
-# This script builds the three AI/MCP commands for AMD64, ARM64 and RISC-V64.
-./scripts/build-all-arches.sh
+bash ./scripts/build-all-arches.sh
 for arch in amd64 arm64 riscv64; do
   count="$(find "dist/bin/$arch" -maxdepth 1 -type f | wc -l | tr -d ' ')"
   if [[ "$count" -ne 20 ]]; then
@@ -67,8 +66,6 @@ ctest --test-dir build/package-devkit/sdk --output-on-failure --no-tests=error
 install -D -m 0755 build/package-devkit/sdk/ofox-win dist/native/ofox-win
 install -D -m 0644 build/package-devkit/sdk/libofox_ui_client.a dist/native/libofox_ui_client.a
 
-# Only source-backed outputs are included. No committed snapshots from bin/ or
-# old source archives are copied into a new release package.
 SOURCE_PATHS=(
   README.md RELEASE-NOTES.md CHANGELOG.md DEVELOPMENT-KIT.md VERSION LICENSE
   go.mod .gitignore Containerfile.fedora Makefile
@@ -98,9 +95,6 @@ tar -czf "$SOURCE_TAR" --exclude-vcs --exclude='website/downloads/*' \
   --exclude='*/.DS_Store' "${EXISTING_PATHS[@]}"
 zip -qr "$SOURCE_ZIP" "${EXISTING_PATHS[@]}" \
   -x '*/.git/*' '*/.DS_Store' 'website/downloads/*'
-
-# O-foxOS contains the shared source and derivative profile, not the consumer
-# edition profile, compiled tools, installer ISO, or signing material.
 OFOX_PATHS=()
 for path in "${EXISTING_PATHS[@]}"; do
   [[ "$path" == "editions" ]] && continue
@@ -110,7 +104,6 @@ done
 tar -czf "$OFOX_TAR" --exclude-vcs --exclude='website/downloads/*' \
   --exclude='*/.DS_Store' --exclude='editions/olfoxos' \
   --exclude='editions/olfoxos/*' "${OFOX_PATHS[@]}"
-
 tar -czf "$TOOLS_TAR" -C dist bin
 tar -czf "$SDK_TAR" --exclude-vcs --exclude='*/.DS_Store' sdk
 zip -qr "$DOCS_ZIP" README.md RELEASE-NOTES.md DEVELOPMENT-KIT.md LICENSE docs \
@@ -148,28 +141,18 @@ cp -a "${EXISTING_PATHS[@]}" "$STAGE/"
 mkdir -p "$STAGE/prebuilt-tools"
 cp -a dist/bin "$STAGE/prebuilt-tools/"
 cp -a dist/native "$STAGE/prebuilt-tools/"
-# Do not include generated release archives from a previous build in the source snapshot.
 rm -rf "$STAGE/website/downloads"
 cp "$MANIFEST" "$STAGE/"
 [[ ! -f "$KERNEL_TRACKS" ]] || cp "$KERNEL_TRACKS" "$STAGE/"
 tar -czf "$DEVKIT_TAR" -C "$STAGE" .
 
 CHECKSUM_FILES=(
-  "$(basename "$SOURCE_TAR")"
-  "$(basename "$SOURCE_ZIP")"
-  "$(basename "$OFOX_TAR")"
-  "$(basename "$TOOLS_TAR")"
-  "$(basename "$SDK_TAR")"
-  "$(basename "$DOCS_ZIP")"
-  "$(basename "$WEB_ZIP")"
-  "$(basename "$DEVKIT_TAR")"
-  "$(basename "$MANIFEST")"
+  "$(basename "$SOURCE_TAR")" "$(basename "$SOURCE_ZIP")" "$(basename "$OFOX_TAR")"
+  "$(basename "$TOOLS_TAR")" "$(basename "$SDK_TAR")" "$(basename "$DOCS_ZIP")"
+  "$(basename "$WEB_ZIP")" "$(basename "$DEVKIT_TAR")" "$(basename "$MANIFEST")"
 )
 [[ ! -f "$KERNEL_TRACKS" ]] || CHECKSUM_FILES+=("$(basename "$KERNEL_TRACKS")")
-(
-  cd dist
-  sha256sum "${CHECKSUM_FILES[@]}" > "$(basename "$CHECKSUMS")"
-)
+(cd dist && sha256sum "${CHECKSUM_FILES[@]}" > "$(basename "$CHECKSUMS")")
 
 printf '\nBuild packages completed:\n'
 find dist -maxdepth 1 -type f -name "*${VERSION}*" -printf '  %f (%s bytes)\n' | sort

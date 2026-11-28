@@ -26,13 +26,15 @@ jobs:
     timeout-minutes: 60
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Go
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
-          cache: true
+          # This repository intentionally has no go.sum. Disable module caching
+          # instead of asking setup-go to restore a cache from a missing file.
+          cache: false
 
       - name: Install native build tools
         run: |
@@ -51,7 +53,7 @@ jobs:
             OLFOX_VERSION="${GITHUB_REF_NAME#v}"
             export OLFOX_VERSION
           fi
-          ./scripts/package-devkit.sh
+          bash scripts/package-devkit.sh
           version="${OLFOX_VERSION:-$(tr -d '\r\n' < VERSION)}"
           (cd dist && sha256sum --check "olfoxOS-${version}-SHA256SUMS.txt")
 
