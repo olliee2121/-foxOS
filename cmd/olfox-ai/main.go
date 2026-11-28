@@ -11,9 +11,9 @@ import (
 	"syscall"
 	"time"
 
-	"olfoxos/ai-assistant/internal/config"
-	"olfoxos/ai-assistant/internal/secrets"
-	"olfoxos/ai-assistant/internal/server"
+	"github.com/olliee2121/olfoxos/internal/config"
+	"github.com/olliee2121/olfoxos/internal/secrets"
+	"github.com/olliee2121/olfoxos/internal/server"
 )
 
 func main() {

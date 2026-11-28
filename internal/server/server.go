@@ -17,10 +17,13 @@ import (
 	"sync"
 	"time"
 
-	"olfoxos/ai-assistant/internal/ai"
-	"olfoxos/ai-assistant/internal/config"
-	"olfoxos/ai-assistant/internal/mcp"
+	"github.com/olliee2121/olfoxos/internal/ai"
+	"github.com/olliee2121/olfoxos/internal/config"
+	"github.com/olliee2121/olfoxos/internal/mcp"
 )
+
+// Version is set by release builds with -ldflags. Local builds report "development".
+var Version = "development"
 
 //go:embed web/*
 var web embed.FS
@@ -217,7 +220,7 @@ func (a *API) status(w http.ResponseWriter, r *http.Request) {
 			ollama["message"] = "Ollama is not responding. Start the local Ollama service."
 		}
 	}
-	jsonOut(w, 200, map[string]any{"app": "olfoxOS AI", "version": "1.2.0-dev", "ollama": ollama, "secret_service_available": a.keys != nil, "mcp_configured": len(s.MCPServers), "default_provider": s.DefaultProvider, "permissions": "unprivileged user session; MCP tool calls require per-call user confirmation"})
+	jsonOut(w, 200, map[string]any{"app": "olfoxOS AI", "version": Version, "ollama": ollama, "secret_service_available": a.keys != nil, "mcp_configured": len(s.MCPServers), "default_provider": s.DefaultProvider, "permissions": "unprivileged user session; MCP tool calls require per-call user confirmation"})
 }
 func (a *API) getSettings(w http.ResponseWriter, r *http.Request) { jsonOut(w, 200, a.current()) }
 func (a *API) putSettings(w http.ResponseWriter, r *http.Request) {

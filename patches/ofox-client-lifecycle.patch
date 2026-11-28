@@ -1,0 +1,39 @@
+diff --git a/sdk/ofox-win-include/ofox/client.hpp b/sdk/ofox-win-include/ofox/client.hpp
+--- a/sdk/ofox-win-include/ofox/client.hpp
++++ b/sdk/ofox-win-include/ofox/client.hpp
+@@ -8,6 +8,7 @@
+  public:
+   ClientWindow() = default;
+   ~ClientWindow();
++  bool close(std::string* error = nullptr);
+   ClientWindow(const ClientWindow&) = delete;
+   ClientWindow& operator=(const ClientWindow&) = delete;
+   bool open(const std::string& app_id, const std::string& title,
+diff --git a/sdk/ofox-win-source/client.cpp b/sdk/ofox-win-source/client.cpp
+--- a/sdk/ofox-win-source/client.cpp
++++ b/sdk/ofox-win-source/client.cpp
+@@ -61,4 +61,22 @@
+ ClientWindow::~ClientWindow() {
+-  if (pixels_ && width_ && height_) munmap(pixels_,static_cast<std::size_t>(width_)*height_*4);
+-  if (memfd_ >= 0) close(memfd_);
++  std::string ignored;
++  (void)close(&ignored);
++}
++
++bool ClientWindow::close(std::string* error) {
++  bool closed = true;
++  if (id_ != 0 && !socket_path_.empty()) {
++    Packet packet = protocol::make(Type::Close);
++    packet.id = id_;
++    closed = request(packet, nullptr, -1, error);
++  }
++  if (pixels_ && width_ && height_) munmap(pixels_,static_cast<std::size_t>(width_)*height_*4);
++  if (memfd_ >= 0) ::close(memfd_);
++  pixels_ = nullptr;
++  memfd_ = -1;
++  width_ = 0;
++  height_ = 0;
++  id_ = 0;
++  socket_path_.clear();
++  return closed;
+ }

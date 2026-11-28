@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"olfoxos/ai-assistant/internal/config"
+	"github.com/olliee2121/olfoxos/internal/config"
 )
 
 func TestListenAddressLoopbackOnly(t *testing.T) {
@@ -87,5 +87,29 @@ func TestRejectsForeignOrigin(t *testing.T) {
 	a.Handler().ServeHTTP(rec, req)
 	if rec.Code != 403 {
 		t.Fatalf("got %d", rec.Code)
+	}
+}
+
+
+func TestStatusReportsBuildVersion(t *testing.T) {
+	previous := Version
+	Version = "test-build-1.5.0"
+	t.Cleanup(func() { Version = previous })
+
+	a := New(config.Defaults(), nil)
+	defer a.Close()
+	rec := httptest.NewRecorder()
+	req := httptest.NewRequest("GET", "http://127.0.0.1:8765/api/v1/status", nil)
+	req.RemoteAddr = "127.0.0.1:12345"
+	a.Handler().ServeHTTP(rec, req)
+	if rec.Code != 200 {
+		t.Fatalf("status endpoint returned %d: %s", rec.Code, rec.Body.String())
+	}
+	var payload map[string]any
+	if err := json.Unmarshal(rec.Body.Bytes(), &payload); err != nil {
+		t.Fatal(err)
+	}
+	if got, _ := payload["version"].(string); got != Version {
+		t.Fatalf("version=%q, want %q", got, Version)
 	}
 }

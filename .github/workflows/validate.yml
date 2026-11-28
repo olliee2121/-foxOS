@@ -2,19 +2,27 @@ name: Validate olfoxOS source
 
 on:
   push:
+    branches: [main]
     paths:
       - '**.go'
-      - '**.c'
+      - '**.cpp'
+      - '**.hpp'
       - '**.h'
       - '**.sh'
-      - 'build/**'
+      - 'sdk/**'
+      - 'cmd/**'
+      - 'internal/**'
       - 'config/**'
       - 'packaging/**'
       - 'editions/**'
+      - 'docs/**'
       - 'website/**'
       - '.github/workflows/validate.yml'
   pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   validate:
@@ -23,6 +31,28 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
-          go-version: '1.23.x'
-      - name: Validate source and Go utilities
-        run: ./scripts/validate.sh
+          go-version-file: go.mod
+          cache: true
+      - name: Install native build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends cmake ninja-build g++
+      - name: Check Go module namespace
+        run: |
+          grep -Fxq 'module github.com/olliee2121/olfoxos' go.mod
+          ! grep -R -n --include='*.go' 'olfoxos/ai-assistant/internal/' cmd internal
+      - name: Go checks
+        run: |
+          go test ./...
+          go test -race ./...
+          go vet ./...
+      - name: Metadata script unit tests
+        run: python3 -m unittest discover -s scripts/tests -v
+      - name: Native headless compositor checks
+        run: |
+          cmake -S sdk -B build/validate-sdk -G Ninja \
+            -DCMAKE_BUILD_TYPE=Debug -DOFOX_WITH_LIBDRM=OFF
+          cmake --build build/validate-sdk --parallel
+          ctest --test-dir build/validate-sdk --output-on-failure --no-tests=error
+      - name: Shell syntax
+        run: find scripts -type f -name '*.sh' -print0 | xargs -0 -r -n1 bash -n

@@ -4,10 +4,11 @@ on:
   push:
     branches: [main]
     tags: ['v*']
+  pull_request:
   workflow_dispatch:
     inputs:
       version:
-        description: Optional package version override (for example 1.4.1-rc1)
+        description: Optional package version override (for example 1.5.0-rc1)
         required: false
         type: string
 
@@ -15,16 +16,14 @@ permissions:
   contents: read
 
 concurrency:
-  group: olfoxos-packages-${{ github.ref }}
+  group: olfoxos-build-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   build:
-    name: Test and build developer packages
+    name: Test and build downloadable development packages
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
-    permissions:
-      contents: read
+    timeout-minutes: 60
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -35,44 +34,28 @@ jobs:
           go-version-file: go.mod
           cache: true
 
-      - name: Install native build dependencies
+      - name: Install native build tools
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            cmake ninja-build g++ pkg-config libdrm-dev \
-            tar gzip zip coreutils
+            cmake ninja-build g++ tar gzip zip coreutils
 
-      - name: Run Go unit, race and static-analysis checks
-        run: |
-          go test ./...
-          go test -race ./...
-          go vet ./...
-
-      - name: Compile native ofox-win SDK and run CTest
-        run: |
-          cmake -S sdk -B build/ci-sdk -G Ninja \
-            -DCMAKE_BUILD_TYPE=Release -DOFOX_WITH_LIBDRM=OFF
-          cmake --build build/ci-sdk --parallel
-          ctest --test-dir build/ci-sdk --output-on-failure
-
-      - name: Validate shell scripts
-        run: |
-          find scripts -type f -name '*.sh' -print0 | xargs -0 -r -n1 bash -n
-
-      - name: Build source kits, cross-architecture tools and development kit
+      - name: Build and verify packages
         env:
           OLFOX_VERSION: ${{ github.event.inputs.version }}
           GITHUB_SHA: ${{ github.sha }}
           GITHUB_REF_NAME: ${{ github.ref_name }}
+        shell: bash
         run: |
           if [[ "$GITHUB_REF" == refs/tags/v* && -z "$OLFOX_VERSION" ]]; then
             OLFOX_VERSION="${GITHUB_REF_NAME#v}"
             export OLFOX_VERSION
           fi
           ./scripts/package-devkit.sh
-          (cd dist && sha256sum --check "olfoxOS-${OLFOX_VERSION:-$(tr -d '\r\n' < ../VERSION)}-SHA256SUMS.txt")
+          version="${OLFOX_VERSION:-$(tr -d '\r\n' < VERSION)}"
+          (cd dist && sha256sum --check "olfoxOS-${version}-SHA256SUMS.txt")
 
-      - name: Upload downloadable packages
+      - name: Upload packages and build manifest
         uses: actions/upload-artifact@v4
         with:
           name: olfoxOS-packages-${{ github.sha }}
@@ -83,6 +66,7 @@ jobs:
             dist/*.zip
             dist/*SHA256SUMS.txt
             dist/*BUILD-MANIFEST.json
+            dist/*KERNEL-TRACKS.json
 
   publish-release:
     name: Publish tagged GitHub Release
@@ -98,13 +82,14 @@ jobs:
           name: olfoxOS-packages-${{ github.sha }}
           path: dist
 
-      - name: Create or update GitHub Release assets
+      - name: Publish package assets
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.ref_name }}
+        shell: bash
         run: |
           shopt -s nullglob
-          files=(dist/*.tar.gz dist/*.zip dist/*SHA256SUMS.txt dist/*BUILD-MANIFEST.json)
+          files=(dist/*.tar.gz dist/*.zip dist/*SHA256SUMS.txt dist/*BUILD-MANIFEST.json dist/*KERNEL-TRACKS.json)
           if (( ${#files[@]} == 0 )); then
             echo 'No package artifacts were downloaded.' >&2
             exit 1

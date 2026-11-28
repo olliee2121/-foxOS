@@ -21,6 +21,7 @@ The cross-compiled Go utilities are command-line tools. They are not operating-s
 Required:
 
 - Go 1.23 or newer;
+- Python 3.9 or newer (kernel metadata parser tests and report);
 - CMake 3.24 or newer;
 - a C++20 compiler;
 - Ninja or Make;
@@ -28,7 +29,7 @@ Required:
 
 Optional: `libdrm` development headers enable the experimental DRM/KMS backend. Without them, the native compositor can be built in headless mode for protocol and rendering tests.
 
-On Fedora, the relevant packages are normally available as `golang`, `gcc-c++`, `cmake`, `ninja-build`, `pkgconf-pkg-config`, `libdrm-devel`, `tar`, `gzip`, `zip` and `coreutils`. On Ubuntu, use `golang`, `g++`, `cmake`, `ninja-build`, `libdrm-dev`, `pkg-config`, `tar`, `gzip`, `zip` and `coreutils`.
+On Fedora, the relevant packages are normally available as `golang`, `python3`, `gcc-c++`, `cmake`, `ninja-build`, `pkgconf-pkg-config`, `libdrm-devel`, `tar`, `gzip`, `zip` and `coreutils`. On Ubuntu, use `golang`, `python3`, `g++`, `cmake`, `ninja-build`, `libdrm-dev`, `pkg-config`, `tar`, `gzip`, `zip` and `coreutils`.
 
 ## Local verification
 
@@ -38,7 +39,8 @@ Run from the repository root:
 go test ./...
 go test -race ./...
 go vet ./...
-bash -n scripts/*.sh
+python3 -m unittest discover -s scripts/tests -v
+find scripts sdk/tests -type f -name '*.sh' -print0 | xargs -0 -r -n1 bash -n
 ```
 
 Build and test the native display SDK:
@@ -47,7 +49,7 @@ Build and test the native display SDK:
 cmake -S sdk -B build/sdk -G Ninja \
   -DCMAKE_BUILD_TYPE=Release -DOFOX_WITH_LIBDRM=OFF
 cmake --build build/sdk --parallel
-ctest --test-dir build/sdk --output-on-failure
+ctest --test-dir build/sdk --output-on-failure --no-tests=error
 ```
 
 Use `-DOFOX_WITH_LIBDRM=ON` on a host with libdrm development headers. A successful compile does not prove that the current user session can acquire DRM master or that the hardware scanout path works.
@@ -58,25 +60,35 @@ Use `-DOFOX_WITH_LIBDRM=ON` on a host with libdrm development headers. A success
 ./scripts/package-devkit.sh
 ```
 
-The script builds the supported Go tools separately for each architecture, runs the native SDK build and tests, stages a developer kit, writes the package manifest and produces checksums. Set `OLFOX_VERSION` to override the version string, for example:
+The script builds 20 Go utilities for each target (17 system tools plus three AI/MCP commands, 60 binaries total), builds the native SDK for the CI host, runs CTest, refreshes the optional upstream kernel-track report, stages the developer kit, writes a machine-readable manifest and produces SHA-256 checksums. Set `OLFOX_VERSION` to override the version string, for example:
 
 ```sh
-OLFOX_VERSION=1.4.1-rc1 ./scripts/package-devkit.sh
+OLFOX_VERSION=1.5.0-rc1 ./scripts/package-devkit.sh
 ```
 
 Build products are written under `dist/`. The script never creates a disk partition, modifies a bootloader, enrolls Secure Boot keys or writes to a physical disk.
 
+## Upstream kernel metadata
+
+To refresh the informational upstream kernel report:
+
+```sh
+python3 scripts/query-kernel-tracks.py --output dist/kernel-tracks.json
+```
+
+This queries the official kernel.org release feed. It is not a kernel build or installation step; promotion still requires olfoxOS hardware qualification and rollback tests. See [Kernel tracks](KERNEL-TRACK-REPORT.md).
+
 ## GitHub Actions
 
-`.github/workflows/package-release.yml` runs on pushes to `main`, tag pushes matching `v*`, and manual dispatch. The build job has read-only repository permission. It runs Go tests, C++ build/tests and the package script, then uploads the archives as a workflow artifact.
+`.github/workflows/release-packages.yml` runs on pushes to `main`, pull requests, tag pushes matching `v*`, and manual dispatch. The build job has read-only repository permission. It verifies the module namespace, runs Go unit/race/static checks, Python metadata tests, shell syntax, the native CMake build and CTest (including the OFDP client/server smoke test), then runs the developer-package script and uploads archives, checksums and manifests as a workflow artifact.
 
 When a `v*` tag is pushed, a separate release job receives only the completed build artifact and publishes those files to a GitHub Release. Only that release job receives `contents: write`. A normal push to `main` does not publish a public release or overwrite existing release assets.
 
 To trigger a tagged release after reviewing the workflow run:
 
 ```sh
-git tag -a v1.4.1 -m "olfoxOS 1.4.1"
-git push origin v1.4.1
+git tag -a v1.5.0 -m "olfoxOS 1.5.0"
+git push origin v1.5.0
 ```
 
 Do not create a release tag until the version, changelog, source tree and known limitations have been reviewed.
@@ -97,4 +109,4 @@ The build workflow should use the minimum permissions required. Pull-request and
 
 ## What this build does not produce
 
-The developer-kit pipeline does not produce a verified consumer installer, recovery partition image, A/B system image, VM disk, server ISO, Android APK or phone firmware. Those require separate build definitions, boot tests, signing and hardware qualification. The existing experimental image workflow is separate from the developer-kit pipeline.
+The developer-kit pipeline does not produce a verified consumer installer, recovery partition image, A/B system image, VM disk, server ISO, Android APK or phone firmware. Those require separate build definitions, boot tests, signing and hardware qualification. The obsolete 1.0 ISO-only workflow is removed; no image-build workflow is currently claimed.

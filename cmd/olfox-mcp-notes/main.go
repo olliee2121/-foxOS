@@ -9,7 +9,7 @@ import (
 	"os"
 	"strings"
 
-	"olfoxos/ai-assistant/internal/notes"
+	"github.com/olliee2121/olfoxos/internal/notes"
 )
 
 type request struct {

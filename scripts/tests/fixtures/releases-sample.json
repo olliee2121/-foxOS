@@ -1,0 +1,9 @@
+{
+  "latest_stable": {"version": "7.3.6"},
+  "releases": [
+    {"moniker": "mainline", "version": "7.4-rc4", "iseol": false, "released": {"isodate": "2026-11-22"}},
+    {"moniker": "stable", "version": "7.3.6", "iseol": false, "released": {"isodate": "2026-11-23"}},
+    {"moniker": "stable", "version": "7.2.15", "iseol": true, "released": {"isodate": "2026-11-01"}},
+    {"moniker": "longterm", "version": "6.18.65", "iseol": false, "released": {"isodate": "2026-11-23"}}
+  ]
+}

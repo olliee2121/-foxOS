@@ -1,110 +1,86 @@
-# olfoxOS 1.2.0 AI integration foundation
+# olfoxOS 1.5.0 development foundation
 
-**A Linux operating-system project with a custom desktop direction, security-first architecture and an open distribution-building base.**
+**A Linux platform project with a custom native desktop direction, an AI-assisted workspace, explicit security boundaries and an open distribution-building base.**
 
-This development increment adds a runnable local AI assistant service and a multi-page website/documentation set. It builds on the 1.1 foundation's release-channel, kernel-policy and theme-store work.
+olfoxOS is the curated consumer edition. O-foxOS is the source-only base for people building derivative distributions. The two editions share the Linux base and core architecture; O-foxOS intentionally has no official installer ISO.
 
-## Project editions
+## Project status
 
-| Edition | Purpose | Official installer ISO |
+This repository is an active development project, not yet a daily-driver or flashable release. It contains real Go utilities, a native C++ `ofox-win` compositor prototype, a local AI assistant service, application and storage policy foundations, multi-page website sources and build tooling. The native compositor is not yet a complete interactive desktop: full input routing, persistent client lifecycle, GPU acceleration, compatibility bridges and physical-device validation remain outstanding.
+
+No installer ISO, server boot image, VM disk or phone image is published by this development package. A compiled utility or a successful unit test does not prove that the complete OS boots.
+
+## Editions
+
+| Edition | Purpose | Installer |
 |---|---|---|
-| **olfoxOS** | Curated consumer operating system | Not available yet |
-| **O-foxOS** | Source-only base for custom derivative distributions | None by design |
+| **olfoxOS** | Curated desktop/device experience | Planned; no verified ISO yet |
+| **O-foxOS** | Source-only distribution-builder kit | None by design |
+| **VM profile** | QEMU/OVMF and virtio-oriented configuration | Source profile only |
+| **Server profile** | Locked-down rootless container and web-hosting configuration | Source profile only |
 
-## What's included in this increment
+## What is in the source
 
-- Go AI assistant service with a loopback-only HTTP API.
-- Ollama local model discovery, non-streaming chat and model downloads.
-- Cloud adapters for OpenAI, Anthropic and Ollama Cloud.
-- Desktop Secret Service key storage through `secret-tool`, with no plaintext fallback.
-- Local MCP stdio connector with modern `server/discover` and legacy handshake fallback.
-- Tool list and schema inspection, with a separate confirmation for each tool invocation.
-- Seven local UI pages: Assistant, Model Library, Settings, Local MCP, Privacy, Help and About/Diagnostics.
-- Multi-page public site: home, downloads, features, documentation, AI assistant and theme store.
-- Detailed AI, cloud credentials, MCP, security, release and daily-driver documentation, plus operations, model-selection, troubleshooting and desktop-integration guides.
-- Harmless `olfox-mcp-echo` test server and `olfox-mcp-notes` scoped personal-notes server. The notes server can create, list and read only within its dedicated per-user notes folder.
-- User-scoped systemd service and install script.
+- **ofox-win / OFDP:** native display-service prototype, server-owned rounded window decorations, bounded shared surfaces, workspace model and optional CPU-rendered DRM/KMS backend.
+- **olfox AI:** local Ollama integration, optional cloud providers, Secret Service key storage and local stdio MCP connections with per-call confirmation.
+- **Applications:** Flatpak-first catalogue, experimental OMPK package model and user-scoped application data.
+- **Data:** encrypted backup foundations, guarded rclone-crypt sync and a design for encrypted user-data storage separate from the system image.
+- **Operations:** five update-channel policy, a live upstream kernel-track report, kernel qualification rules, diagnostics, VM helpers, server profile and multi-page download/documentation site.
+- **Build:** Go tests, native CMake/CTest, cross-architecture command-line builds and a GitHub Actions development-package workflow.
 
-## Build and test
+## Quick development
 
-Requirements: Go 1.23+, Bash, `jq`. Node.js is optional for JavaScript syntax validation.
+Requirements: Go version declared by `go.mod`, Python 3.9+, CMake 3.24+, a C++20 compiler, Ninja, Bash, tar, zip and SHA-256 utilities.
 
 ```sh
-./scripts/validate.sh
-./scripts/build-ai.sh
+make test
+make py-tests
+make native
+make check
+make kernel-report
+make package
 ```
 
-Build both binaries:
+The native display can be built headlessly without taking control of the physical display:
 
 ```sh
-go build -o ./dist/olfox-ai ./cmd/olfox-ai
-go build -o ./dist/olfox-mcp-echo ./cmd/olfox-mcp-echo
-go build -o ./dist/olfox-mcp-notes ./cmd/olfox-mcp-notes
-
-# Build linux/amd64, linux/arm64 and linux/riscv64 binaries
-./scripts/build-all-arches.sh
+cmake -S sdk -B build/ofox-win -G Ninja \
+  -DCMAKE_BUILD_TYPE=Debug -DOFOX_WITH_LIBDRM=OFF
+cmake --build build/ofox-win --parallel
+ctest --test-dir build/ofox-win --output-on-failure
 ```
 
-Run the service as a normal user, never root:
+To build release packages locally:
 
 ```sh
-./dist/olfox-ai -listen 127.0.0.1:8765
+./scripts/package-devkit.sh
 ```
 
-Open `http://127.0.0.1:8765/ai/`. The service binds to loopback only. `-open` prints the URL; it does not launch a browser.
+The output is written to `dist/`. It includes source archives, the O-foxOS customization kit, 20 Go utilities for each of AMD64/ARM64/RISC-V64 (60 total), the host-native headless compositor and client library, SDK files, docs, a build manifest and SHA-256 checksums. The package script also collects an informational kernel.org stable/mainline/LTS report when the network is available. The report never installs a kernel. The package script does not make an installer ISO.
 
-To install a user service and desktop entry:
+## GitHub Actions build
 
-```sh
-./scripts/install-ai-user.sh
-systemctl --user enable --now olfox-ai.service
-```
+Every push to `main`, pull request and manual workflow run executes the validation/build workflow. It verifies the canonical Go module namespace, runs Go unit/race tests and static analysis, compiles the native display service and client in headless mode, executes CTest (including a real local-socket client/server smoke test), builds the developer packages and uploads them as a workflow artifact. Pushing a version tag such as `v1.5.0` also publishes those verified package outputs as a GitHub Release.
 
-## AI providers
+See [Build and release](docs/BUILD-AND-RELEASE.md) and [the Actions build page](website/build/index.html). An Actions artifact is a development package, not an installer image.
 
-| Provider | Status | Notes |
-|---|---|---|
-| Ollama local | Implemented | Loopback only; lists, chats and pulls models |
-| OpenAI | Implemented adapter | User supplies API key and model ID |
-| Anthropic | Implemented adapter | User supplies API key and model ID |
-| Ollama Cloud | Implemented adapter | User supplies API key and model ID |
+## Security rules
 
-Cloud model discovery, streaming chat and audio are not implemented. Provider keys are stored in the signed-in desktop Secret Service. If it is unavailable, cloud-key saving is disabled rather than storing credentials in a plain file.
+- Third-party apps never receive unrestricted system/root permissions.
+- Privileged operations must use fixed, narrowly scoped broker methods with authorization and audit logging.
+- AI output is untrusted data. MCP tool calls require explicit user confirmation; MCP itself is not a sandbox.
+- Cloud keys belong in the signed-in user's Secret Service, never in the repository or ordinary settings files.
+- System updates and recovery must be separate from app installation and must preserve user data unless the user explicitly selects a reset.
+- System images, boot metadata, recovery contents and signing secrets are never eligible for cloud sync.
 
-## MCP action support
+## Daily-driver gate
 
-The local MCP page can register a local stdio server, discover its tools and show input schemas. The included Notes MCP server provides real local actions to create, list and read notes in a dedicated notes folder, without accepting arbitrary filesystem paths. A user can manually invoke a tool after reviewing its arguments and confirming that individual call. The connector does not run as root.
+Read [Daily-driver qualification](docs/DAILY-DRIVER-QUALIFICATION.md). Before calling this ready for everyday use, the project must pass installer, encrypted storage, Secure Boot/TPM, rollback/recovery, app isolation, accessibility, network, graphics, audio, suspend/resume and real hardware tests on named reference devices.
 
-**Important:** MCP servers are subprocesses running as the current user. This build does not yet enforce a dedicated Bubblewrap filesystem/network sandbox. Only connect software you trust. Model-driven tool selection is not yet wired into chat, so the assistant cannot silently decide to call a tool.
+## Documentation
 
-## Security boundaries
+Start at [the documentation index](docs/INDEX.md). It links the architecture, security, app model, AI/MCP operations, storage/recovery, release channels, native display development, server operations, VM compatibility and hardware test plan.
 
-- `olfox-ai` refuses to start as root.
-- API binding, peer address and Host are restricted to loopback.
-- Mutating API endpoints require a random same-origin request token.
-- Content Security Policy and strict request-body limits are enabled.
-- Settings are stored per user with mode `0600`.
-- API keys are held by Secret Service, never written to ordinary settings files.
-- There is no root command endpoint.
+## Credits and license
 
-These controls protect the local integration service; they are not a substitute for the complete OS security architecture, kernel sandboxing or verified boot.
-
-## Local interface pages
-
-When the service is running, these routes are available:
-
-- `/ai/` Assistant chat and provider selection.
-- `/models/` Local model inventory, filtering and downloads.
-- `/settings/` Provider defaults and cloud-key management.
-- `/mcp/` Local MCP server registration, tool inspection and per-call approval.
-- `/privacy/` Data destination and credential status.
-- `/help/` Troubleshooting and a copy-safe diagnostics summary.
-- `/about/` Service information and diagnostics.
-
-## Download centre
-
-Run `./scripts/package-release.sh` to produce the real downloadable archives in `dist/` and populate `website/downloads/`. The website lives in `website/`. It has separate pages for the landing page, downloads, features, documentation, AI and Theme Store. The local assistant has seven routes: `/ai/`, `/models/`, `/settings/`, `/mcp/`, `/privacy/`, `/help/` and `/about/`. The downloads page includes a working development-kit/source link when the package bundle is generated, plus direct links to the GitHub source snapshot and release page.
-
-## Daily-driver status
-
-This is **not a bootable or daily-driver OS release**. The project still needs an integrated compositor/window manager, production installer, A/B updater, recovery implementation, TPM/Secure Boot chain, full app sandbox, signed repository, hardware validation, and physical-device tests. Do not flash this development increment onto a device.
+Developed by **Olliee Development Group**. Project code uses the MIT License unless a file or bundled upstream component states otherwise. Third-party projects retain their own licenses and notices.
